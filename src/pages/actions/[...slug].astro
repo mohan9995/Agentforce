@@ -1,0 +1,53 @@
+---
+import { getCollection, render } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('actions');
+  return entries.map(entry => ({
+    params: { slug: entry.id.replace(/\.[^/.]+$/, "") },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+---
+<ArticleLayout entry={entry} collectionName="actions" headings={headings}>
+  <!-- Specific Action API Blueprint Render -->
+  <div class="mb-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+    {entry.data.inputs && entry.data.inputs.length > 0 && (
+      <div class="border border-border-site rounded-apple overflow-hidden bg-card-site">
+        <div class="bg-muted px-4 py-2 border-b border-border-site text-[10px] uppercase font-bold tracking-wider text-muted-text">
+          Action Inputs (Arguments)
+        </div>
+        <div class="p-4 flex flex-col gap-3">
+          {entry.data.inputs.map((inp: any) => (
+            <div class="flex flex-col gap-0.5">
+              <span class="font-mono text-xs font-semibold text-primary">{inp.name} <span class="text-[10px] text-muted-text">({inp.type})</span></span>
+              <span class="text-xs text-muted-text">{inp.desc}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    )}
+
+    {entry.data.outputs && entry.data.outputs.length > 0 && (
+      <div class="border border-border-site rounded-apple overflow-hidden bg-card-site">
+        <div class="bg-muted px-4 py-2 border-b border-border-site text-[10px] uppercase font-bold tracking-wider text-muted-text">
+          Action Outputs (Return Variables)
+        </div>
+        <div class="p-4 flex flex-col gap-3">
+          {entry.data.outputs.map((out: any) => (
+            <div class="flex flex-col gap-0.5">
+              <span class="font-mono text-xs font-semibold text-accent">{out.name} <span class="text-[10px] text-muted-text">({out.type})</span></span>
+              <span class="text-xs text-muted-text">{out.desc}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    )}
+  </div>
+
+  <Content />
+</ArticleLayout>

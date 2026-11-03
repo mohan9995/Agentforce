@@ -1,0 +1,46 @@
+---
+title: "Agent Routing Prompt Template"
+description: "A highly-optimized system prompt template for routing multi-topic customer support tickets into dedicated sub-agent workspaces."
+pubDate: 2026-07-09
+author: "Prompt Engineer Expert"
+tags: ["Prompt Builder", "Agent Builder", "Slack"]
+category: "Prompt Library"
+difficulty: "Intermediate"
+featured: true
+systemPrompt: |
+  You are the primary dispatcher for Agentforce Hub. Your task is to analyze the incoming user message, identify the core request, and route it to the appropriate sub-agent or action topic.
+  Available routes:
+  1. ORDER_SUPPORT: For order tracking, shipping, cancelations, and invoicing.
+  2. ACCOUNT_SUPPORT: For updates on user profiles, passwords, and permissions.
+  3. APEX_RESOURCES: Technical development questions regarding Apex or Flow builders.
+  4. HUMAN_ESC: Use this if the intent is mixed, angry, or asks for a real person.
+userPrompt: |
+  Analyze the request: "{{customerQuery}}"
+  Provide your response as a JSON object containing "route" and "reason".
+inputs:
+  - name: "customerQuery"
+    desc: "The raw text input submitted by the customer through chat or webform."
+faqs:
+  - question: "How do I load dynamic fields into Prompt Builder?"
+    answer: "You can insert merge fields pointing to Salesforce record fields, related lists, flow variables, or custom Apex wrapper return variables."
+---
+
+## Dispatcher Prompt Optimization
+
+This template is designed to operate as a high-speed router. In a multi-agent orchestration pattern, keeping the top-level routing prompt clean and concise prevents reasoning loops and keeps latency low.
+
+### How to use this template
+
+Copy the system instructions into your Salesforce **Prompt Builder** workspace and configure the dynamic inputs as shown below:
+
+### JSON Output Sample
+
+```json
+{
+  "route": "ORDER_SUPPORT",
+  "reason": "Customer is requesting shipping tracking numbers for order number B10293."
+}
+```
+
+> [!IMPORTANT]
+> Make sure to toggle the JSON Output enforcement option inside the LLM model settings panel to ensure compliance.

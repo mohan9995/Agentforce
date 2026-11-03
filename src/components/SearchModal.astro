@@ -1,0 +1,249 @@
+---
+---
+
+<dialog 
+  id="search-dialog"
+  class="fixed inset-0 z-50 mx-auto my-12 md:my-24 w-[90%] max-w-2xl rounded-lg border border-white/10 bg-black p-0 shadow-2xl backdrop:bg-black/80 backdrop:backdrop-blur-md overflow-hidden focus:outline-none"
+>
+  <!-- Search Header Input -->
+  <div class="flex items-center gap-3 border-b border-white/10 px-4 py-3.5 bg-black">
+    <svg class="h-5 w-5 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+    </svg>
+    <input 
+      type="text" 
+      id="search-input"
+      placeholder="Search tutorials, prompts, actions, architecture..." 
+      class="w-full text-sm bg-transparent border-0 focus:outline-none focus:ring-0 placeholder:text-white/30 text-white"
+      autocomplete="off"
+    />
+    <button 
+      id="close-search-btn"
+      class="rounded border border-white/10 bg-white/5 px-2 py-0.5 text-[10px] text-white/50 cursor-pointer hover:bg-white/10 hover:text-white focus:outline-none"
+    >
+      ESC
+    </button>
+  </div>
+
+  <!-- Results Body -->
+  <div id="search-results-container" class="max-h-[350px] overflow-y-auto p-2 scrollbar-thin bg-black">
+    <div id="search-placeholder-msg" class="py-12 text-center text-sm text-white/40">
+      Type to start searching Agentforce Hub...
+    </div>
+    <ul id="search-results" class="flex flex-col gap-1 hidden">
+      <!-- Search results injected here -->
+    </ul>
+  </div>
+
+  <!-- Search Footer Shortcuts -->
+  <div class="flex items-center justify-between border-t border-white/10 bg-white/[0.02] px-4 py-2 text-[10px] text-white/40">
+    <div class="flex items-center gap-3">
+      <span class="flex items-center gap-1"><kbd class="font-mono border border-white/10 bg-black/60 px-1 rounded shadow-sm text-primary">↑↓</kbd> Navigate</span>
+      <span class="flex items-center gap-1"><kbd class="font-mono border border-white/10 bg-black/60 px-1 rounded shadow-sm text-primary">↵</kbd> Select</span>
+    </div>
+    <div>
+      <span>Search Powered by Client-Side Index</span>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  interface SearchItem {
+    title: string;
+    description: string;
+    category: string;
+    url: string;
+    tags: string[];
+    content: string;
+  }
+
+  const dialog = document.getElementById('search-dialog') as HTMLDialogElement | null;
+  const searchInput = document.getElementById('search-input') as HTMLInputElement | null;
+  const resultsList = document.getElementById('search-results') as HTMLUListElement | null;
+  const placeholderMsg = document.getElementById('search-placeholder-msg');
+  const closeSearchBtn = document.getElementById('close-search-btn');
+
+  const desktopBtn = document.getElementById('search-btn-desktop');
+  const mobileBtn = document.getElementById('search-btn-mobile');
+
+  let searchIndex: SearchItem[] = [];
+  let isIndexLoaded = false;
+  let selectedIndex = -1;
+
+  // Toggle open
+  const openSearch = async () => {
+    if (!dialog) return;
+    dialog.showModal();
+    if (searchInput) searchInput.focus();
+    
+    // Lazy load index
+    if (!isIndexLoaded) {
+      try {
+        const res = await fetch('/search-index.json');
+        searchIndex = await res.json();
+        isIndexLoaded = true;
+      } catch (err) {
+        console.error("Failed to load search index:", err);
+      }
+    }
+  };
+
+  const closeSearch = () => {
+    if (!dialog) return;
+    dialog.close();
+    if (searchInput) searchInput.value = '';
+    resetResults();
+  };
+
+  const resetResults = () => {
+    selectedIndex = -1;
+    if (resultsList) {
+      resultsList.innerHTML = '';
+      resultsList.classList.add('hidden');
+    }
+    if (placeholderMsg) {
+      placeholderMsg.classList.remove('hidden');
+      placeholderMsg.textContent = 'Type to start searching Agentforce Hub...';
+    }
+  };
+
+  // Attach triggers
+  desktopBtn?.addEventListener('click', openSearch);
+  mobileBtn?.addEventListener('click', openSearch);
+  closeSearchBtn?.addEventListener('click', closeSearch);
+
+  // Close on backdrop click
+  dialog?.addEventListener('click', (e) => {
+    const rect = dialog.getBoundingClientRect();
+    const isInDialog = (
+      rect.top <= e.clientY && e.clientY <= rect.top + rect.height &&
+      rect.left <= e.clientX && e.clientX <= rect.left + rect.width
+    );
+    if (!isInDialog) {
+      closeSearch();
+    }
+  });
+
+  // Global hotkeys
+  window.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      openSearch();
+    }
+  });
+
+  // Fuzzy client-side search function
+  const performSearch = (query: string) => {
+    if (!resultsList || !placeholderMsg) return;
+    
+    const searchVal = query.trim().toLowerCase();
+    if (!searchVal) {
+      resetResults();
+      return;
+    }
+
+    const matches = searchIndex.filter(item => {
+      const terms = searchVal.split(/\s+/).filter(Boolean);
+      return terms.every(term => {
+        return (
+          item.title.toLowerCase().includes(term) ||
+          item.description.toLowerCase().includes(term) ||
+          item.category.toLowerCase().includes(term) ||
+          item.tags.some(tag => tag.toLowerCase().includes(term)) ||
+          item.content.toLowerCase().includes(term)
+        );
+      });
+    });
+
+    if (matches.length === 0) {
+      resultsList.classList.add('hidden');
+      placeholderMsg.classList.remove('hidden');
+      placeholderMsg.textContent = `No results found for "${query}"`;
+      selectedIndex = -1;
+      return;
+    }
+
+    selectedIndex = -1;
+    placeholderMsg.classList.add('hidden');
+    resultsList.classList.remove('hidden');
+
+    resultsList.innerHTML = matches.map((item, idx) => `
+      <li class="search-result-item" data-index="${idx}">
+        <a 
+          href="${item.url}" 
+          class="flex flex-col gap-1 rounded p-3 transition-all hover:bg-white/5 focus:bg-white/5 focus:outline-none"
+        >
+          <div class="flex items-center justify-between">
+            <span class="font-heading font-bold text-sm text-white text-left">${item.title}</span>
+            <span class="rounded border border-primary/20 bg-primary/5 px-2 py-0.5 text-[9px] font-mono font-bold text-primary tracking-wider uppercase">${item.category}</span>
+          </div>
+          <p class="text-xs text-white/50 text-left line-clamp-1">${item.description}</p>
+        </a>
+      </li>
+    `).join('');
+
+    // Attach click triggers to update links
+    const items = resultsList.querySelectorAll('.search-result-item');
+    items.forEach(el => {
+      el.querySelector('a')?.addEventListener('click', () => {
+        closeSearch();
+      });
+    });
+  };
+
+  // Handle keys (Arrows, Enter) inside inputs
+  searchInput?.addEventListener('input', (e) => {
+    const val = (e.target as HTMLInputElement).value;
+    performSearch(val);
+  });
+
+  dialog?.addEventListener('keydown', (e) => {
+    if (!resultsList || resultsList.classList.contains('hidden')) return;
+
+    const items = resultsList.querySelectorAll('.search-result-item') as NodeListOf<HTMLLIElement>;
+    if (items.length === 0) return;
+
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      selectedIndex = (selectedIndex + 1) % items.length;
+      updateActiveItem(items);
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      selectedIndex = (selectedIndex - 1 + items.length) % items.length;
+      updateActiveItem(items);
+    } else if (e.key === 'Enter') {
+      if (selectedIndex >= 0 && selectedIndex < items.length) {
+        e.preventDefault();
+        const link = items[selectedIndex].querySelector('a');
+        if (link) {
+          link.click();
+          closeSearch();
+        }
+      }
+    }
+  });
+
+  const updateActiveItem = (items: NodeListOf<HTMLLIElement>) => {
+    items.forEach((item, idx) => {
+      const link = item.querySelector('a');
+      if (idx === selectedIndex) {
+        link?.classList.add('bg-white/5');
+        link?.focus();
+        item.scrollIntoView({ block: 'nearest' });
+      } else {
+        link?.classList.remove('bg-white/5');
+      }
+    });
+    // Return focus to input if index is cleared
+    if (selectedIndex === -1 && searchInput) {
+      searchInput.focus();
+    }
+  };
+</script>
+
+<style>
+  /* Standard overrides for details focus within modal */
+  .search-result-item a:focus {
+    background-color: rgba(255, 255, 255, 0.05);
+  }
+</style>

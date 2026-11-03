@@ -1,0 +1,73 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const contributors = [
+  {
+    name: "Antigravity Architect",
+    role: "Lead Systems Engineer & UX Designer",
+    company: "Agentforce Hub Core",
+    bio: "Specializes in Astro architectures, NextJS frameworks, Model Context Protocol APIs, and LLM reasoning layouts.",
+    avatar: "A"
+  },
+  {
+    name: "Prompt Engineer Expert",
+    role: "AI Prompt Optimization Specialist",
+    company: "Salesforce MVP",
+    bio: "Focuses on Prompt Builder templates, CRM grounding patterns, and Data Cloud search embeddings optimization.",
+    avatar: "P"
+  },
+  {
+    name: "Integration Lead",
+    role: "Lead Platform Developer",
+    company: "Salesforce Certified CTA",
+    bio: "Builds high-performance custom Apex actions, invocable REST services, and external database systems integrations.",
+    avatar: "I"
+  }
+];
+---
+
+<BaseLayout title="Agentforce Hub Contributors" description="Meet the Salesforce architects, developers, and AI prompt engineers contributing to the Agentforce Hub technical portal.">
+  <div class="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="flex flex-col gap-4 text-center mb-12">
+      <h1 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-foreground">
+        Our Contributors
+      </h1>
+      <p class="text-base sm:text-lg text-muted-text max-w-2xl mx-auto leading-relaxed">
+        Agentforce Hub is built and curated by a global community of certified Salesforce Architects, AI enthusiasts, and technical writers.
+      </p>
+    </div>
+
+    <!-- Contributors Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+      {contributors.map((c) => (
+        <div class="rounded-apple border border-border-site p-6 bg-card-site hover:shadow-md transition-all flex flex-col items-center text-center gap-4 group">
+          <div class="h-16 w-16 rounded-full bg-primary/10 flex items-center justify-center font-display font-bold text-xl text-primary group-hover:scale-105 transition-transform duration-300">
+            {c.avatar}
+          </div>
+          <div class="flex flex-col gap-1">
+            <h3 class="font-display font-bold text-base text-foreground">{c.name}</h3>
+            <span class="text-xs text-primary font-medium">{c.role}</span>
+            <span class="text-[10px] text-muted-text">{c.company}</span>
+          </div>
+          <p class="text-xs text-muted-text leading-relaxed">
+            {c.bio}
+          </p>
+        </div>
+      ))}
+    </div>
+
+    <!-- Contribution invitation -->
+    <section class="border-t border-border-site pt-12 text-center flex flex-col items-center gap-4">
+      <h2 class="font-display font-bold text-xl text-foreground">Want to Contribute?</h2>
+      <p class="text-xs sm:text-sm text-muted-text max-w-lg leading-relaxed">
+        We welcome code templates, prompt instructions, and architecture patterns from the broader Salesforce ecosystem. Submit your articles via GitHub Discussions to get featured.
+      </p>
+      <a 
+        href="/contact" 
+        class="rounded-apple bg-primary text-white text-xs font-semibold px-6 py-3 hover:bg-primary-dark transition-all focus:outline-none"
+      >
+        Submit Content Recipe
+      </a>
+    </section>
+  </div>
+</BaseLayout>

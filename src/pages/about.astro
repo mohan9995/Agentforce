@@ -1,0 +1,83 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { SITE_NAME } from "@config";
+
+const coreValues = [
+  {
+    title: "100% Technical Focus",
+    desc: "No high-level marketing content. We deliver source configurations, Apex codes, JSON schemas, and architectural logs for Salesforce developers."
+  },
+  {
+    title: "Community Driven",
+    desc: "Built by Salesforce Technical Architects, engineers, and AI pioneers sharing real sandbox experiments and lessons learned."
+  },
+  {
+    title: "Autonomous AI Focus",
+    desc: "We prioritize designs based around reasoning loops like Atlas, prompt optimizations, safety boundaries, and API context efficiency."
+  }
+];
+---
+
+<BaseLayout title="About Agentforce Hub" description="Learn more about Agentforce Hub, a community-driven technical documentation portal for Salesforce Agentforce developers and architects.">
+  <div class="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="flex flex-col gap-6 text-center mb-12">
+      <h1 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-foreground">
+        About {SITE_NAME}
+      </h1>
+      <p class="text-base sm:text-lg text-muted-text max-w-2xl mx-auto leading-relaxed">
+        Agentforce Hub is the premier community-driven portal designed to support Salesforce Technical Architects and developers building enterprise autonomous AI systems.
+      </p>
+    </div>
+
+    <!-- Core Vision -->
+    <section class="prose prose-slate dark:prose-invert mx-auto mb-16">
+      <h2>Why We Built Agentforce Hub</h2>
+      <p>
+        Salesforce Agentforce represents a fundamental shift from static chatbots to autonomous, planning-driven AI agents powered by the <strong>Atlas Reasoning Engine</strong>. However, configuring them requires a deep understanding of Prompt Builder, Data Cloud semantic search, Flows, and Apex actions.
+      </p>
+      <p>
+        We designed this portal to bridge the documentation gap, offering copy-paste prompt templates, invocable Apex class wrappers, sequence flowcharts, and MCP connection templates that developers can directly deploy.
+      </p>
+    </section>
+
+    <!-- Core Values -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+      {coreValues.map((val) => (
+        <div class="rounded-apple border border-border-site p-6 bg-card-site hover:shadow-sm transition-all">
+          <h3 class="font-display font-bold text-sm text-foreground mb-2">{val.title}</h3>
+          <p class="text-xs text-muted-text leading-relaxed">{val.desc}</p>
+        </div>
+      ))}
+    </section>
+
+    <!-- Resources Anchor -->
+    <section id="resources" class="prose prose-slate dark:prose-invert mx-auto border-t border-border-site pt-12">
+      <h2>Developer Resource Library</h2>
+      <p>
+        Here is a list of curated links and platforms to support your Salesforce Agentforce development:
+      </p>
+      <ul>
+        <li>
+          <a href="https://developer.salesforce.com" target="_blank" rel="noopener noreferrer">
+            Salesforce Developer Portal
+          </a> - Official developer documents and API references.
+        </li>
+        <li>
+          <a href="https://docs.astro.build" target="_blank" rel="noopener noreferrer">
+            Astro Documentation
+          </a> - Learn how this portal was assembled.
+        </li>
+        <li>
+          <a href="https://modelcontextprotocol.org" target="_blank" rel="noopener noreferrer">
+            Model Context Protocol (MCP) Standard
+          </a> - Open standard for routing remote database actions to LLMs.
+        </li>
+        <li>
+          <a href="https://giscus.app" target="_blank" rel="noopener noreferrer">
+            Giscus Discussions
+          </a> - GitHub discussion forums supporting comments on our site.
+        </li>
+      </ul>
+    </section>
+  </div>
+</BaseLayout>

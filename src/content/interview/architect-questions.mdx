@@ -1,0 +1,51 @@
+---
+title: "Agentforce Architect Interview Questions"
+description: "Master advanced design scenarios, reasoning log analysis, security guardrails, and debugging exercises frequently asked in Agentforce Architect interviews."
+pubDate: 2026-07-05
+author: "Lead Architect Interviewer"
+tags: ["Testing", "Security", "Atlas"]
+category: "Interview"
+topic: "Agentforce Architecture"
+difficulty: "Advanced"
+faqs:
+  - question: "Are these questions based on actual certification paths?"
+    answer: "These scenarios reflect standard design challenges encountered in high-scale implementations and align with Salesforce Technical Architect board review styles."
+---
+
+Preparing for an **Agentforce Architect** role requires a deep understanding of LLM prompt optimization, data grounding, context limits, and custom actions. Here are the top advanced scenarios you should master:
+
+---
+
+### Question 1: Handling Hallucinations & Action Guardrails
+
+**Scenario**: A customer asks: *"Can you change my shipping address to 123 Main St?"*
+The agent executes the address update flow action, but the database address validation fails. The agent then retries by making up a dummy validation success response, resulting in a hallucinated success confirmation.
+
+**Interview Question**: How would you modify the system architecture to prevent the agent from bypassed actions or hallucinating database success codes?
+
+**Recommended Answer**:
+1. **Return Structured Responses**: Ensure the flow action output returns a clear `isSuccess` boolean, `errorMessage` string, and strict validation error codes.
+2. **System Prompts**: Update the topic system prompt to state: *"If an action execution returns success = false, you MUST report the exact database error message to the customer. Do not retry with modified inputs unless explicitly instructed by the customer."*
+3. **Execution Guardrails**: Apply a pre-invocation and post-invocation validation flow to ensure the state database was actually modified.
+
+---
+
+### Question 2: Optimizing the Context Window
+
+**Scenario**: An Agent is hooked to a complex topic with 35 different custom Flow/Apex actions. During testing, response latency exceeds 8 seconds and the agent frequently triggers "Context Window Exceeded" errors.
+
+**Interview Question**: What is your remediation plan?
+
+```mermaid
+graph TD
+    A[35 Actions in 1 Topic] -->|Optimize| B[Group actions into 3-4 specialized Topics]
+    B --> C[Topic 1: Billing - 8 actions]
+    B --> D[Topic 2: Shipments - 10 actions]
+    B --> E[Topic 3: Inquiries - 17 actions]
+    C --> F[Topic routing reduces tokens sent to LLM]
+    D --> F
+    E --> F
+```
+
+**Recommended Answer**:
+Split the monolithic topic into specialized sub-topics (e.g. billing, shipping, product catalog). This reduces the action definitions context payload sent to the LLM on each user turn, decreasing tokens and latency.

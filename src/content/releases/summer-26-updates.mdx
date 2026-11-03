@@ -1,0 +1,33 @@
+---
+title: "Agentforce Summer '26 Platform Release"
+description: "A summary of the newest developer capabilities introduced in the Summer '26 Release, featuring advanced multi-agent orchestrations and real-time streaming tools."
+pubDate: 2026-06-15
+author: "Release Management"
+tags: ["Deployment", "MCP", "Security"]
+category: "Release Notes"
+version: "Summer '26"
+type: "Minor"
+faqs:
+  - question: "When are these updates active in developer sandboxes?"
+    answer: "Sandboxes will be updated starting June 2026. Production rollouts will complete by mid-July 2026."
+---
+
+## Key Highlights of the Summer '26 Release
+
+Welcome to the feature breakdown for **Agentforce Summer '26**. This release shifts focus toward enterprise collaboration between sub-agents and high-speed data integration.
+
+### 1. Multi-Agent Orchestrations (Beta)
+You can now define agent hierarchies where a master dispatcher agent delegates requests to sub-agents (e.g. Sales Agent, Billing Agent) based on context.
+
+### 2. Live-Streaming Action Logs
+Developers can view reasoning engine plans in real-time through the **Salesforce CLI** using the streaming log tool.
+
+```bash
+sf agentforce logs stream --agent "Customer Support Master" --target-org sandboxOrg
+```
+
+### 3. Model Context Protocol Integration (GA)
+Model Context Protocol is now generally available (GA). You can hook custom REST/stdio endpoints directly in the Agent Setup panel.
+
+> [!NOTE]
+> MCP actions support OAuth 2.0 authorization, JSON Web Tokens (JWT), and VPC private endpoints.

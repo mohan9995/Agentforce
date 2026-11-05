@@ -11,23 +11,23 @@ const tags = Array.from(new Set(tutorials.flatMap(t => t.data.tags || [])));
 
 <BaseLayout title="Agentforce Tutorials" description="In-depth, step-by-step developer tutorials for building, testing, and scaling Agentforce Agents and reasoning engines.">
   <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-    <div class="flex flex-col gap-4 border-b border-white/10 pb-8 mb-8">
-      <h1 class="font-heading font-black text-3xl sm:text-5xl tracking-tight text-white">
+    <div class="flex flex-col gap-4 border-b border-slate-200 dark:border-slate-800 pb-8 mb-10">
+      <h1 class="font-heading font-extrabold text-3xl sm:text-5xl tracking-tight text-slate-900 dark:text-white">
         Agentforce Tutorials
       </h1>
-      <p class="text-base sm:text-lg text-white/60 max-w-3xl leading-relaxed font-normal">
+      <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-3xl leading-relaxed font-normal">
         Learn how to configure autonomous agents from scratch, hook up invocable Actions, optimize prompt merge fields, and run local/sandbox testing loops.
       </p>
 
       {tags.length > 0 && (
-        <div class="flex flex-wrap gap-2 mt-4">
-          <span class="text-xs text-white/50 flex items-center font-medium pr-2">Filter:</span>
+        <div class="flex flex-wrap gap-2 mt-2">
+          <span class="text-xs text-slate-500 dark:text-slate-400 flex items-center font-medium pr-2">Filter:</span>
           {tags.map((tag) => (
             <a 
               href={`/tags/${tag.toLowerCase().replace(/\s+/g, '-')}`}
-              class="rounded border border-white/10 bg-white/5 hover:bg-white/10 hover:text-primary px-3 py-1 text-xs text-white/70 transition-all"
+              class="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800/80 hover:border-indigo-500/50 hover:text-indigo-600 dark:hover:text-white px-3 py-1 text-xs text-slate-600 dark:text-slate-300 transition-all font-mono shadow-sm"
             >
-              {tag}
+              #{tag}
             </a>
           ))}
         </div>
@@ -37,27 +37,27 @@ const tags = Array.from(new Set(tutorials.flatMap(t => t.data.tags || [])));
     <!-- Cards Grid -->
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
       {sortedTutorials.map((tut) => (
-        <a href={`/tutorials/${tut.id.replace(/\.[^/.]+$/, "")}`} class="flex flex-col justify-between rounded-lg border border-white/10 p-6 hover:border-primary/30 transition-all bg-card-site">
+        <a href={`/tutorials/${tut.id.replace(/\.[^/.]+$/, "")}`} class="flex flex-col justify-between rounded-2xl border border-slate-200 dark:border-slate-800/90 p-6 hover:border-indigo-500/50 hover:shadow-xl transition-all bg-white dark:bg-[#131B2A] group">
           <div class="flex flex-col gap-3">
             <div class="flex items-center justify-between">
-              <span class="rounded border border-primary/20 bg-primary/5 px-2 py-0.5 text-[10px] font-mono font-bold text-primary tracking-wider uppercase">
+              <span class="rounded-md border border-indigo-500/20 bg-indigo-500/10 px-2.5 py-0.5 text-xs font-mono font-semibold text-indigo-600 dark:text-indigo-400 tracking-wider uppercase">
                 {tut.data.difficulty || "Beginner"}
               </span>
-              <time datetime={tut.data.pubDate.toISOString()} class="text-[10px] text-white/50">
+              <time datetime={tut.data.pubDate.toISOString()} class="text-xs text-slate-500 dark:text-slate-400">
                 {tut.data.pubDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
               </time>
             </div>
-            <h2 class="font-heading font-bold text-base text-white hover:text-primary leading-snug">
+            <h2 class="font-heading font-bold text-base text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 leading-snug transition-colors">
               {tut.data.title}
             </h2>
-            <p class="text-xs text-white/60 line-clamp-3 leading-relaxed">
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 line-clamp-3 leading-relaxed">
               {tut.data.description}
             </p>
           </div>
-          <div class="mt-6 border-t border-white/10 pt-4 flex items-center justify-between">
-            <span class="text-[10px] text-white/50">By {tut.data.author}</span>
-            <span class="text-xs font-bold text-primary hover:underline flex items-center gap-0.5">
-              Read Guide →
+          <div class="mt-6 border-t border-slate-100 dark:border-slate-800/80 pt-4 flex items-center justify-between text-xs">
+            <span class="text-slate-500 dark:text-slate-400">By {tut.data.author}</span>
+            <span class="font-bold text-indigo-600 dark:text-indigo-400 group-hover:translate-x-1 transition-transform flex items-center gap-1">
+              Read Guide &rarr;
             </span>
           </div>
         </a>

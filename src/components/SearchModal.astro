@@ -3,31 +3,31 @@
 
 <dialog 
   id="search-dialog"
-  class="fixed inset-0 z-50 mx-auto my-12 md:my-24 w-[90%] max-w-2xl rounded-lg border border-white/10 bg-black p-0 shadow-2xl backdrop:bg-black/80 backdrop:backdrop-blur-md overflow-hidden focus:outline-none"
+  class="fixed inset-0 z-50 mx-auto my-12 md:my-24 w-[90%] max-w-2xl rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-0 shadow-2xl backdrop:bg-slate-950/60 backdrop:backdrop-blur-sm overflow-hidden focus:outline-none"
 >
   <!-- Search Header Input -->
-  <div class="flex items-center gap-3 border-b border-white/10 px-4 py-3.5 bg-black">
-    <svg class="h-5 w-5 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <div class="flex items-center gap-3 border-b border-slate-200 dark:border-slate-800 px-4 py-3.5 bg-slate-50/50 dark:bg-[#131B2A]">
+    <svg class="h-5 w-5 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
       <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
     </svg>
     <input 
       type="text" 
       id="search-input"
       placeholder="Search tutorials, prompts, actions, architecture..." 
-      class="w-full text-sm bg-transparent border-0 focus:outline-none focus:ring-0 placeholder:text-white/30 text-white"
+      class="w-full text-sm bg-transparent border-0 focus:outline-none focus:ring-0 placeholder:text-slate-400 text-slate-900 dark:text-white"
       autocomplete="off"
     />
     <button 
       id="close-search-btn"
-      class="rounded border border-white/10 bg-white/5 px-2 py-0.5 text-[10px] text-white/50 cursor-pointer hover:bg-white/10 hover:text-white focus:outline-none"
+      class="rounded-md border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 text-[10px] font-mono text-slate-500 dark:text-slate-400 cursor-pointer hover:bg-slate-200 dark:hover:bg-slate-700 focus:outline-none"
     >
       ESC
     </button>
   </div>
 
   <!-- Results Body -->
-  <div id="search-results-container" class="max-h-[350px] overflow-y-auto p-2 scrollbar-thin bg-black">
-    <div id="search-placeholder-msg" class="py-12 text-center text-sm text-white/40">
+  <div id="search-results-container" class="max-h-[360px] overflow-y-auto p-2 scrollbar-thin bg-white dark:bg-[#0F172A]">
+    <div id="search-placeholder-msg" class="py-12 text-center text-sm text-slate-400">
       Type to start searching Agentforce Hub...
     </div>
     <ul id="search-results" class="flex flex-col gap-1 hidden">
@@ -36,13 +36,13 @@
   </div>
 
   <!-- Search Footer Shortcuts -->
-  <div class="flex items-center justify-between border-t border-white/10 bg-white/[0.02] px-4 py-2 text-[10px] text-white/40">
+  <div class="flex items-center justify-between border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#131B2A] px-4 py-2.5 text-xs text-slate-500 dark:text-slate-400">
     <div class="flex items-center gap-3">
-      <span class="flex items-center gap-1"><kbd class="font-mono border border-white/10 bg-black/60 px-1 rounded shadow-sm text-primary">↑↓</kbd> Navigate</span>
-      <span class="flex items-center gap-1"><kbd class="font-mono border border-white/10 bg-black/60 px-1 rounded shadow-sm text-primary">↵</kbd> Select</span>
+      <span class="flex items-center gap-1.5"><kbd class="font-mono text-[10px] border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-1.5 py-0.5 rounded shadow-sm text-indigo-500">↑↓</kbd> Navigate</span>
+      <span class="flex items-center gap-1.5"><kbd class="font-mono text-[10px] border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-1.5 py-0.5 rounded shadow-sm text-indigo-500">↵</kbd> Select</span>
     </div>
     <div>
-      <span>Search Powered by Client-Side Index</span>
+      <span class="text-[11px]">Instant client-side search</span>
     </div>
   </div>
 </dialog>
@@ -171,13 +171,13 @@
       <li class="search-result-item" data-index="${idx}">
         <a 
           href="${item.url}" 
-          class="flex flex-col gap-1 rounded p-3 transition-all hover:bg-white/5 focus:bg-white/5 focus:outline-none"
+          class="flex flex-col gap-1 rounded-xl p-3 transition-all hover:bg-slate-100 dark:hover:bg-slate-800/80 focus:bg-slate-100 dark:focus:bg-slate-800 focus:outline-none"
         >
           <div class="flex items-center justify-between">
-            <span class="font-heading font-bold text-sm text-white text-left">${item.title}</span>
-            <span class="rounded border border-primary/20 bg-primary/5 px-2 py-0.5 text-[9px] font-mono font-bold text-primary tracking-wider uppercase">${item.category}</span>
+            <span class="font-heading font-bold text-sm text-slate-900 dark:text-white text-left">${item.title}</span>
+            <span class="rounded-md border border-indigo-500/20 bg-indigo-500/10 px-2 py-0.5 text-[10px] font-mono font-semibold text-indigo-600 dark:text-indigo-400 tracking-wider uppercase">${item.category}</span>
           </div>
-          <p class="text-xs text-white/50 text-left line-clamp-1">${item.description}</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 text-left line-clamp-1">${item.description}</p>
         </a>
       </li>
     `).join('');
@@ -227,11 +227,11 @@
     items.forEach((item, idx) => {
       const link = item.querySelector('a');
       if (idx === selectedIndex) {
-        link?.classList.add('bg-white/5');
+        link?.classList.add('bg-slate-100', 'dark:bg-slate-800');
         link?.focus();
         item.scrollIntoView({ block: 'nearest' });
       } else {
-        link?.classList.remove('bg-white/5');
+        link?.classList.remove('bg-slate-100', 'dark:bg-slate-800');
       }
     });
     // Return focus to input if index is cleared
@@ -240,10 +240,3 @@
     }
   };
 </script>
-
-<style>
-  /* Standard overrides for details focus within modal */
-  .search-result-item a:focus {
-    background-color: rgba(255, 255, 255, 0.05);
-  }
-</style>

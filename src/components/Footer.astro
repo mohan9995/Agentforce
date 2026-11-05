@@ -2,28 +2,28 @@
 import { SITE_NAME, FOOTER_LINKS, MAILCHIMP_ACTION_URL } from "@config";
 ---
 
-<footer class="border-t border-white/10 bg-black mt-auto transition-colors duration-300">
+<footer class="border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0B0F17] mt-auto transition-colors duration-300">
   <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
     <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
       <!-- Info Column -->
       <div class="flex flex-col gap-4">
         <a href="/" class="flex items-center gap-2">
-          <span class="font-heading font-black text-lg tracking-wide text-white">
-            Agentforce<span class="text-primary font-sans font-semibold text-[10px] tracking-widest uppercase ml-1 px-1 py-0.5 border border-primary/20 rounded">Hub</span>
+          <span class="font-heading font-black text-lg tracking-tight text-slate-900 dark:text-white">
+            Agentforce<span class="font-mono font-bold text-[11px] tracking-wider uppercase ml-1.5 px-2 py-0.5 border border-indigo-500/30 bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 rounded-md">Hub</span>
           </span>
         </a>
-        <p class="text-xs text-white/50 max-w-xs leading-relaxed">
+        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-xs leading-relaxed">
           Community-driven source for expert Salesforce Agentforce documentation, prompting techniques, action builders, and architectural insights.
         </p>
         <!-- Socials -->
         <div class="flex items-center gap-4 mt-2">
-          <a href={FOOTER_LINKS.socials.github} target="_blank" rel="noopener noreferrer" class="text-white/45 hover:text-primary transition-colors" aria-label="GitHub">
+          <a href={FOOTER_LINKS.socials.github} target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-indigo-600 dark:hover:text-white transition-colors" aria-label="GitHub">
             <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.577.688.479C19.138 20.162 22 16.418 22 12c0-5.523-4.477-10-10-10z" clip-rule="evenodd"/></svg>
           </a>
-          <a href={FOOTER_LINKS.socials.twitter} target="_blank" rel="noopener noreferrer" class="text-white/45 hover:text-primary transition-colors" aria-label="Twitter">
+          <a href={FOOTER_LINKS.socials.twitter} target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-indigo-600 dark:hover:text-white transition-colors" aria-label="Twitter">
             <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
           </a>
-          <a href={FOOTER_LINKS.socials.linkedin} target="_blank" rel="noopener noreferrer" class="text-white/45 hover:text-primary transition-colors" aria-label="LinkedIn">
+          <a href={FOOTER_LINKS.socials.linkedin} target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-indigo-600 dark:hover:text-white transition-colors" aria-label="LinkedIn">
             <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
           </a>
         </div>
@@ -31,11 +31,11 @@ import { SITE_NAME, FOOTER_LINKS, MAILCHIMP_ACTION_URL } from "@config";
 
       <!-- Categories Column -->
       <div>
-        <h3 class="font-heading font-bold text-sm tracking-wider uppercase text-white mb-4">Focus Topics</h3>
-        <ul class="flex flex-col gap-2">
+        <h3 class="font-heading font-bold text-xs tracking-wider uppercase text-slate-900 dark:text-white mb-4">Focus Topics</h3>
+        <ul class="flex flex-col gap-2.5">
           {FOOTER_LINKS.categories.map((link) => (
             <li>
-              <a href={link.href} class="text-sm text-white/60 hover:text-primary transition-colors">
+              <a href={link.href} class="text-sm text-slate-600 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-white transition-colors">
                 {link.label}
               </a>
             </li>
@@ -45,11 +45,11 @@ import { SITE_NAME, FOOTER_LINKS, MAILCHIMP_ACTION_URL } from "@config";
 
       <!-- Company Column -->
       <div>
-        <h3 class="font-heading font-bold text-sm tracking-wider uppercase text-white mb-4">Resource Center</h3>
-        <ul class="flex flex-col gap-2">
+        <h3 class="font-heading font-bold text-xs tracking-wider uppercase text-slate-900 dark:text-white mb-4">Resource Center</h3>
+        <ul class="flex flex-col gap-2.5">
           {FOOTER_LINKS.company.map((link) => (
             <li>
-              <a href={link.href} class="text-sm text-white/60 hover:text-primary transition-colors">
+              <a href={link.href} class="text-sm text-slate-600 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-white transition-colors">
                 {link.label}
               </a>
             </li>
@@ -58,9 +58,9 @@ import { SITE_NAME, FOOTER_LINKS, MAILCHIMP_ACTION_URL } from "@config";
       </div>
 
       <!-- Newsletter Column -->
-      <div class="flex flex-col gap-4">
-        <h3 class="font-heading font-bold text-sm tracking-wider uppercase text-white">Newsletter</h3>
-        <p class="text-xs text-white/50 leading-relaxed">
+      <div class="flex flex-col gap-3">
+        <h3 class="font-heading font-bold text-xs tracking-wider uppercase text-slate-900 dark:text-white">Newsletter</h3>
+        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
           Get weekly tutorials, prompts, and Agentforce updates directly to your inbox.
         </p>
         
@@ -71,7 +71,7 @@ import { SITE_NAME, FOOTER_LINKS, MAILCHIMP_ACTION_URL } from "@config";
           id="mc-embedded-subscribe-form" 
           name="mc-embedded-subscribe-form" 
           target="_blank" 
-          class="flex flex-col gap-2"
+          class="flex flex-col gap-2 mt-1"
           novalidate
         >
           <div class="flex gap-2">
@@ -81,18 +81,18 @@ import { SITE_NAME, FOOTER_LINKS, MAILCHIMP_ACTION_URL } from "@config";
               id="mce-EMAIL"
               placeholder="name@email.com" 
               required
-              class="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-xs text-white placeholder:text-white/30 focus:bg-white/10 focus:outline-none transition-colors"
+              class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800/80 px-3 py-2 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-indigo-500 transition-colors"
             />
             <button 
               type="submit" 
               name="subscribe"
               id="mc-embedded-subscribe"
-              class="rounded-lg bg-primary text-black text-xs font-bold px-4 py-2 hover:bg-primary-dark transition-all cursor-pointer focus:outline-none whitespace-nowrap"
+              class="rounded-lg bg-indigo-600 text-white text-xs font-bold px-3.5 py-2 hover:bg-indigo-500 transition-all cursor-pointer focus:outline-none whitespace-nowrap shadow-sm"
             >
               Subscribe
             </button>
           </div>
-          <!-- Real people should not fill this in and expect good things - do not remove this or risk bot signups-->
+          <!-- Real people should not fill this in and expect good things -->
           <div style="position: absolute; left: -5000px;" aria-hidden="true">
             <input type="text" name="b_placeholder" tabindex="-1" value="" />
           </div>
@@ -101,12 +101,12 @@ import { SITE_NAME, FOOTER_LINKS, MAILCHIMP_ACTION_URL } from "@config";
     </div>
 
     <!-- Bottom Copyright -->
-    <div class="border-t border-white/10 mt-12 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4">
-      <span class="text-xs text-white/40">
-        &copy; {new Date().getFullYear()} {SITE_NAME}. This community website is not affiliated with or endorsed by Salesforce, Inc.
+    <div class="border-t border-slate-200 dark:border-slate-800/80 mt-12 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4">
+      <span class="text-xs text-slate-500 dark:text-slate-400">
+        &copy; {new Date().getFullYear()} {SITE_NAME}. Community technical resource for Salesforce AI architects.
       </span>
-      <span class="text-xs text-white/40 flex items-center gap-1">
-        Built with Astro, Tailwind v4, & ❤️
+      <span class="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1">
+        Built with Astro, Tailwind v4 & ❤️
       </span>
     </div>
   </div>

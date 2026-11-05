@@ -39,7 +39,7 @@ const { tag, items } = Astro.props;
 ---
 
 <BaseLayout title={`Articles Tagged "${tag}"`} description={`Explore community-driven documentation, tutorials, prompts, and recipes tagged with ${tag} on Agentforce Hub.`}>
-  <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+  <div class="mx-auto max-w-5xl px-6 py-14 sm:px-8 lg:px-12">
     <div class="flex flex-col gap-2 border-b border-slate-200 dark:border-slate-800 pb-8 mb-10">
       <div class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mb-2">
         <a href="/" class="hover:underline">Home</a>
@@ -57,11 +57,11 @@ const { tag, items } = Astro.props;
     </div>
 
     <!-- Cards Grid -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
       {items.map((item) => (
         <a 
           href={`/${item.categoryName}/${item.id.replace(/\.[^/.]+$/, "")}`} 
-          class="flex flex-col justify-between rounded-2xl border border-slate-200 dark:border-slate-800/90 p-6 hover:border-indigo-500/50 hover:shadow-xl transition-all bg-white dark:bg-[#131B2A] group"
+          class="flex flex-col justify-between rounded-2xl border border-slate-200 dark:border-slate-800/90 p-7 hover:border-indigo-500/50 hover:shadow-xl hover:shadow-indigo-500/5 transition-all bg-white dark:bg-[#131B2A] group"
         >
           <div class="flex flex-col gap-3">
             <div class="flex items-center justify-between">

@@ -3,40 +3,41 @@
 
 <dialog 
   id="search-dialog"
-  class="fixed inset-0 z-50 mx-auto my-12 md:my-24 w-[90%] max-w-2xl rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-0 shadow-2xl backdrop:bg-slate-950/60 backdrop:backdrop-blur-sm overflow-hidden focus:outline-none"
+  class="fixed top-12 sm:top-20 left-1/2 -translate-x-1/2 z-50 m-0 w-[92%] sm:w-[88%] max-w-2xl rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] p-0 shadow-2xl backdrop:bg-slate-950/70 backdrop:backdrop-blur-sm overflow-hidden focus:outline-none"
 >
   <!-- Search Header Input -->
-  <div class="flex items-center gap-3 border-b border-slate-200 dark:border-slate-800 px-4 py-3.5 bg-slate-50/50 dark:bg-[#131B2A]">
-    <svg class="h-5 w-5 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <div class="flex items-center gap-3.5 border-b border-slate-200 dark:border-slate-800 px-5 py-4 bg-slate-50/80 dark:bg-[#131B2A]">
+    <svg class="h-5 w-5 text-indigo-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
       <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
     </svg>
     <input 
       type="text" 
       id="search-input"
       placeholder="Search tutorials, prompts, actions, architecture..." 
-      class="w-full text-sm bg-transparent border-0 focus:outline-none focus:ring-0 placeholder:text-slate-400 text-slate-900 dark:text-white"
+      class="w-full text-base bg-transparent border-none !outline-none focus:!outline-none focus:ring-0 placeholder:text-slate-400 dark:placeholder:text-slate-500 text-slate-900 dark:text-white font-sans font-medium shadow-none"
+      style="outline: none !important; box-shadow: none !important; border: none !important;"
       autocomplete="off"
     />
     <button 
       id="close-search-btn"
-      class="rounded-md border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 text-[10px] font-mono text-slate-500 dark:text-slate-400 cursor-pointer hover:bg-slate-200 dark:hover:bg-slate-700 focus:outline-none"
+      class="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-2.5 py-1 text-[11px] font-mono font-semibold text-slate-500 dark:text-slate-400 cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-700 focus:outline-none shadow-sm transition-colors"
     >
       ESC
     </button>
   </div>
 
   <!-- Results Body -->
-  <div id="search-results-container" class="max-h-[360px] overflow-y-auto p-2 scrollbar-thin bg-white dark:bg-[#0F172A]">
-    <div id="search-placeholder-msg" class="py-12 text-center text-sm text-slate-400">
+  <div id="search-results-container" class="max-h-[380px] overflow-y-auto p-3 scrollbar-thin bg-white dark:bg-[#0F172A]">
+    <div id="search-placeholder-msg" class="py-12 text-center text-sm text-slate-400 dark:text-slate-500 font-normal">
       Type to start searching Agentforce Hub...
     </div>
-    <ul id="search-results" class="flex flex-col gap-1 hidden">
+    <ul id="search-results" class="flex flex-col gap-1.5 hidden">
       <!-- Search results injected here -->
     </ul>
   </div>
 
   <!-- Search Footer Shortcuts -->
-  <div class="flex items-center justify-between border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#131B2A] px-4 py-2.5 text-xs text-slate-500 dark:text-slate-400">
+  <div class="flex items-center justify-between border-t border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-[#131B2A] px-5 py-3 text-xs text-slate-500 dark:text-slate-400">
     <div class="flex items-center gap-3">
       <span class="flex items-center gap-1.5"><kbd class="font-mono text-[10px] border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-1.5 py-0.5 rounded shadow-sm text-indigo-500">↑↓</kbd> Navigate</span>
       <span class="flex items-center gap-1.5"><kbd class="font-mono text-[10px] border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-1.5 py-0.5 rounded shadow-sm text-indigo-500">↵</kbd> Select</span>
@@ -131,6 +132,10 @@
       openSearch();
     }
   });
+
+  if (window.location.hash === '#open-search') {
+    setTimeout(openSearch, 100);
+  }
 
   // Fuzzy client-side search function
   const performSearch = (query: string) => {

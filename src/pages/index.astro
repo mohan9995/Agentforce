@@ -79,12 +79,12 @@ const agentTemplates = [
       </div>
       
       <!-- Main Title -->
-      <h1 class="font-heading font-extrabold text-4xl sm:text-6xl lg:text-7xl tracking-tight text-slate-900 dark:text-white max-w-4xl leading-[1.12]">
+      <h1 class="font-heading font-extrabold text-4xl sm:text-6xl lg:text-7xl tracking-tight text-text-site max-w-4xl leading-[1.12]">
         Master Salesforce <span class="bg-gradient-to-r from-indigo-500 via-indigo-400 to-sky-400 bg-clip-text text-transparent">Agentforce</span>
       </h1>
       
       <!-- Subtitle -->
-      <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed font-normal">
+      <p class="text-base sm:text-lg text-muted-text max-w-2xl leading-relaxed font-normal">
         Build, test, and deploy production-ready autonomous agents. Discover advanced Prompt Builder templates, custom Apex actions, and Model Context Protocol (MCP) blueprints.
       </p>
 
@@ -92,7 +92,7 @@ const agentTemplates = [
       <div class="flex flex-col sm:flex-row gap-3.5 mt-4 w-full justify-center items-center max-w-md">
         <button 
           onclick="document.getElementById('search-dialog').showModal();"
-          class="flex items-center justify-between w-full sm:w-80 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/90 px-4 py-3 text-sm text-slate-500 dark:text-slate-400 hover:border-indigo-500/50 hover:text-slate-800 dark:hover:text-slate-200 shadow-sm hover:shadow-md cursor-pointer transition-all focus:outline-none"
+          class="flex items-center justify-between w-full sm:w-80 rounded-xl border border-border-site bg-card-site px-4 py-3 text-sm text-muted-text hover:border-indigo-500/50 hover:text-text-site shadow-sm hover:shadow-md cursor-pointer transition-all focus:outline-none"
         >
           <div class="flex items-center gap-2.5">
             <svg class="h-4 w-4 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -100,7 +100,7 @@ const agentTemplates = [
             </svg>
             <span class="text-xs">Search documentation...</span>
           </div>
-          <kbd class="rounded border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 text-[10px] font-mono tracking-widest text-slate-600 dark:text-slate-300">⌘K</kbd>
+          <kbd class="rounded border border-border-site bg-muted-site px-1.5 py-0.5 text-[10px] font-mono tracking-widest text-muted-text">⌘K</kbd>
         </button>
         <a 
           href="/tutorials/getting-started" 
@@ -116,13 +116,13 @@ const agentTemplates = [
   </section>
 
   <!-- Structured Learning Paths Section -->
-  <section class="border-t border-b border-slate-200 dark:border-slate-800/80 bg-slate-100/50 dark:bg-slate-900/30 py-16">
+  <section class="border-t border-b border-border-site bg-muted-site/40 py-16">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
         <div>
           <span class="text-xs font-mono font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Curated Roadmap</span>
-          <h2 class="font-heading font-extrabold text-2xl sm:text-4xl text-slate-900 dark:text-white mt-1">Structured Learning Paths</h2>
-          <p class="text-sm text-slate-600 dark:text-slate-300 mt-1.5">Follow step-by-step developer guides to scale from sandbox configurations to advanced integrations.</p>
+          <h2 class="font-heading font-extrabold text-2xl sm:text-4xl text-text-site mt-1">Structured Learning Paths</h2>
+          <p class="text-sm text-muted-text mt-1.5">Follow step-by-step developer guides to scale from sandbox configurations to advanced integrations.</p>
         </div>
         <a href="/tutorials" class="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1">
           Explore All Guides &rarr;
@@ -131,8 +131,8 @@ const agentTemplates = [
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         {learningPaths.map((path) => (
-          <div class="relative flex flex-col justify-between rounded-2xl border border-slate-200 dark:border-slate-800/90 p-7 bg-white dark:bg-[#131B2A] hover:border-indigo-500/50 hover:shadow-xl hover:shadow-indigo-500/5 transition-all duration-300 group">
-            <span class="absolute top-5 right-6 text-4xl font-mono font-black text-slate-200 dark:text-slate-800 select-none group-hover:text-indigo-500/20 transition-colors">
+          <div class="relative flex flex-col justify-between rounded-2xl border border-border-site p-7 bg-card-site hover:border-indigo-500/50 hover:shadow-xl hover:shadow-indigo-500/5 transition-all duration-300 group">
+            <span class="absolute top-5 right-6 text-4xl font-mono font-black text-border-site select-none group-hover:text-indigo-500/20 transition-colors">
               {path.step}
             </span>
             <div class="flex flex-col gap-3">
@@ -141,10 +141,10 @@ const agentTemplates = [
                   <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
                 </svg>
               </div>
-              <h3 class="font-heading font-bold text-lg text-slate-900 dark:text-white pr-6">{path.title}</h3>
-              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{path.desc}</p>
+              <h3 class="font-heading font-bold text-lg text-text-site pr-6">{path.title}</h3>
+              <p class="text-sm text-muted-text leading-relaxed">{path.desc}</p>
             </div>
-            <div class="mt-6 border-t border-slate-100 dark:border-slate-800/80 pt-4">
+            <div class="mt-6 border-t border-border-site pt-4">
               {path.links.map(link => (
                 <a href={link.href} class="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:text-indigo-500 flex items-center gap-1.5">
                   {link.label}
@@ -168,25 +168,25 @@ const agentTemplates = [
       <div class="lg:col-span-8 flex flex-col gap-12">
         <!-- Featured Tutorials -->
         <div>
-          <div class="flex items-center justify-between mb-6 border-b border-slate-200 dark:border-slate-800 pb-3">
-            <h2 class="font-heading font-extrabold text-xl sm:text-2xl text-slate-900 dark:text-white">Featured Tutorials</h2>
+          <div class="flex items-center justify-between mb-6 border-b border-border-site pb-3">
+            <h2 class="font-heading font-extrabold text-xl sm:text-2xl text-text-site">Featured Tutorials</h2>
             <a href="/tutorials" class="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline">View All &rarr;</a>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
             {featuredTutorials.map((tut) => (
-              <a href={`/tutorials/${getSlug(tut.id)}`} class="flex flex-col justify-between rounded-2xl border border-slate-200 dark:border-slate-800/90 p-6 hover:border-indigo-500/50 hover:shadow-xl transition-all bg-white dark:bg-[#131B2A] group">
+              <a href={`/tutorials/${getSlug(tut.id)}`} class="flex flex-col justify-between rounded-2xl border border-border-site p-6 hover:border-indigo-500/50 hover:shadow-xl transition-all bg-card-site group">
                 <div class="flex flex-col gap-3">
                   <div class="flex items-center justify-between">
                     <span class="rounded-md border border-indigo-500/20 bg-indigo-500/10 px-2.5 py-0.5 text-xs font-mono font-semibold text-indigo-600 dark:text-indigo-400 tracking-wider uppercase">
                       {tut.data.difficulty || 'Expert'}
                     </span>
-                    <span class="text-xs text-slate-500 dark:text-slate-400">{tut.data.pubDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</span>
+                    <span class="text-xs text-muted-text">{tut.data.pubDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</span>
                   </div>
-                  <h3 class="font-heading font-bold text-base text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors line-clamp-1">{tut.data.title}</h3>
-                  <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 line-clamp-2 leading-relaxed">{tut.data.description}</p>
+                  <h3 class="font-heading font-bold text-base text-text-site group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors line-clamp-1">{tut.data.title}</h3>
+                  <p class="text-xs sm:text-sm text-muted-text line-clamp-2 leading-relaxed">{tut.data.description}</p>
                 </div>
-                <div class="flex items-center justify-between mt-5 pt-3 border-t border-slate-100 dark:border-slate-800/80 text-xs">
-                  <span class="text-slate-500 dark:text-slate-400">By {tut.data.author}</span>
+                <div class="flex items-center justify-between mt-5 pt-3 border-t border-border-site text-xs">
+                  <span class="text-muted-text">By {tut.data.author}</span>
                   <span class="font-bold text-indigo-600 dark:text-indigo-400 group-hover:translate-x-1 transition-transform">&rarr;</span>
                 </div>
               </a>
@@ -196,18 +196,18 @@ const agentTemplates = [
 
         <!-- Latest Articles List -->
         <div>
-          <div class="flex items-center justify-between mb-5 border-b border-slate-200 dark:border-slate-800 pb-3">
-            <h2 class="font-heading font-extrabold text-xl sm:text-2xl text-slate-900 dark:text-white">Latest Technical Updates</h2>
+          <div class="flex items-center justify-between mb-5 border-b border-border-site pb-3">
+            <h2 class="font-heading font-extrabold text-xl sm:text-2xl text-text-site">Latest Technical Updates</h2>
           </div>
           <div class="flex flex-col gap-3">
             {latestTutorials.map((tut) => (
-              <a href={`/tutorials/${getSlug(tut.id)}`} class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 rounded-xl border border-slate-200 dark:border-slate-800/90 p-4 hover:border-indigo-500/50 transition-all bg-white dark:bg-[#131B2A] group">
+              <a href={`/tutorials/${getSlug(tut.id)}`} class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 rounded-xl border border-border-site p-4 hover:border-indigo-500/50 transition-all bg-card-site group">
                 <div class="flex flex-col gap-1 max-w-xl">
                   <span class="rounded border border-indigo-500/20 bg-indigo-500/10 w-fit px-2 py-0.5 text-[11px] font-mono font-semibold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider">Tutorial</span>
-                  <h3 class="font-heading font-bold text-sm text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">{tut.data.title}</h3>
-                  <p class="text-xs text-slate-600 dark:text-slate-300 line-clamp-1">{tut.data.description}</p>
+                  <h3 class="font-heading font-bold text-sm text-text-site group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">{tut.data.title}</h3>
+                  <p class="text-xs text-muted-text line-clamp-1">{tut.data.description}</p>
                 </div>
-                <div class="flex items-center gap-4 text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap">
+                <div class="flex items-center gap-4 text-xs text-muted-text whitespace-nowrap">
                   <span>{tut.data.pubDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</span>
                   <svg class="h-4 w-4 text-indigo-500 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
@@ -223,18 +223,18 @@ const agentTemplates = [
       <div class="lg:col-span-4 flex flex-col gap-8">
         <!-- Featured Architecture -->
         <div>
-          <div class="flex items-center justify-between mb-5 border-b border-slate-200 dark:border-slate-800 pb-3">
-            <h2 class="font-heading font-extrabold text-base text-slate-900 dark:text-white">Architecture Blueprints</h2>
+          <div class="flex items-center justify-between mb-5 border-b border-border-site pb-3">
+            <h2 class="font-heading font-extrabold text-base text-text-site">Architecture Blueprints</h2>
             <a href="/architecture" class="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline">View All &rarr;</a>
           </div>
           <div class="flex flex-col gap-3.5">
             {featuredArchitecture.map((arch) => (
-              <a href={`/architecture/${getSlug(arch.id)}`} class="flex flex-col gap-2 rounded-xl border border-slate-200 dark:border-slate-800/90 p-4 hover:border-indigo-500/50 transition-all bg-white dark:bg-[#131B2A] group">
+              <a href={`/architecture/${getSlug(arch.id)}`} class="flex flex-col gap-2 rounded-xl border border-border-site p-4 hover:border-indigo-500/50 transition-all bg-card-site group">
                 <div class="inline-flex items-center gap-1.5 text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20 w-fit">
                   ATLAS REASONING
                 </div>
-                <h3 class="font-heading font-bold text-sm text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 line-clamp-1">{arch.data.title}</h3>
-                <p class="text-xs text-slate-600 dark:text-slate-300 line-clamp-2 leading-relaxed">{arch.data.description}</p>
+                <h3 class="font-heading font-bold text-sm text-text-site group-hover:text-indigo-600 dark:group-hover:text-indigo-400 line-clamp-1">{arch.data.title}</h3>
+                <p class="text-xs text-muted-text line-clamp-2 leading-relaxed">{arch.data.description}</p>
               </a>
             ))}
           </div>
@@ -242,18 +242,18 @@ const agentTemplates = [
 
         <!-- Featured Prompts -->
         <div>
-          <div class="flex items-center justify-between mb-5 border-b border-slate-200 dark:border-slate-800 pb-3">
-            <h2 class="font-heading font-extrabold text-base text-slate-900 dark:text-white">Prompt Library</h2>
+          <div class="flex items-center justify-between mb-5 border-b border-border-site pb-3">
+            <h2 class="font-heading font-extrabold text-base text-text-site">Prompt Library</h2>
             <a href="/prompts" class="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline">View All &rarr;</a>
           </div>
           <div class="flex flex-col gap-3.5">
             {featuredPrompts.map((prompt) => (
-              <a href={`/prompts/${getSlug(prompt.id)}`} class="flex flex-col gap-2 rounded-xl border border-slate-200 dark:border-slate-800/90 p-4 hover:border-indigo-500/50 transition-all bg-white dark:bg-[#131B2A] group">
+              <a href={`/prompts/${getSlug(prompt.id)}`} class="flex flex-col gap-2 rounded-xl border border-border-site p-4 hover:border-indigo-500/50 transition-all bg-card-site group">
                 <div class="flex justify-between items-center">
-                  <h3 class="font-heading font-bold text-sm text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 line-clamp-1">{prompt.data.title}</h3>
+                  <h3 class="font-heading font-bold text-sm text-text-site group-hover:text-indigo-600 dark:group-hover:text-indigo-400 line-clamp-1">{prompt.data.title}</h3>
                   <span class="rounded border border-indigo-500/20 bg-indigo-500/10 px-2 py-0.5 text-[10px] font-mono font-semibold text-indigo-600 dark:text-indigo-400 uppercase">Prompt</span>
                 </div>
-                <p class="text-xs text-slate-600 dark:text-slate-300 line-clamp-2 leading-relaxed">{prompt.data.description}</p>
+                <p class="text-xs text-muted-text line-clamp-2 leading-relaxed">{prompt.data.description}</p>
               </a>
             ))}
           </div>
@@ -264,23 +264,23 @@ const agentTemplates = [
   </section>
 
   <!-- Agent Templates Gallery -->
-  <section class="border-t border-b border-slate-200 dark:border-slate-800/80 bg-slate-100/50 dark:bg-slate-900/30 py-16">
+  <section class="border-t border-b border-border-site bg-muted-site/40 py-16">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto mb-10">
         <span class="text-xs font-mono font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Ready-to-Deploy Recipes</span>
-        <h2 class="font-heading font-extrabold text-2xl sm:text-4xl text-slate-900 dark:text-white mt-1">Standard Agent Templates</h2>
-        <p class="text-sm text-slate-600 dark:text-slate-300 mt-2">Deploy pre-configured configurations for common enterprise customer and CRM tasks.</p>
+        <h2 class="font-heading font-extrabold text-2xl sm:text-4xl text-text-site mt-1">Standard Agent Templates</h2>
+        <p class="text-sm text-muted-text mt-2">Deploy pre-configured configurations for common enterprise customer and CRM tasks.</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         {agentTemplates.map((item) => (
-          <div class="rounded-2xl border border-slate-200 dark:border-slate-800/90 p-6 bg-white dark:bg-[#131B2A] flex flex-col justify-between hover:border-indigo-500/50 hover:shadow-xl transition-all group">
+          <div class="rounded-2xl border border-border-site p-6 bg-card-site flex flex-col justify-between hover:border-indigo-500/50 hover:shadow-xl transition-all group">
             <div class="flex flex-col gap-3">
               <span class="text-xs font-mono font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider">{item.useCase}</span>
-              <h3 class="font-heading font-bold text-lg text-slate-900 dark:text-white">{item.name}</h3>
+              <h3 class="font-heading font-bold text-lg text-text-site">{item.name}</h3>
               <div class="flex flex-wrap gap-2 mt-2">
                 {item.tech.map(techItem => (
-                  <span class="text-xs border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800/60 px-2.5 py-1 rounded-lg text-slate-600 dark:text-slate-300 font-mono">
+                  <span class="text-xs border border-border-site bg-muted-site/60 px-2.5 py-1 rounded-lg text-muted-text font-mono">
                     {techItem}
                   </span>
                 ))}
@@ -302,25 +302,25 @@ const agentTemplates = [
   <section class="py-16 mx-auto max-w-3xl px-4 sm:px-6">
     <div class="text-center mb-10">
       <span class="text-xs font-mono font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Release Stream</span>
-      <h2 class="font-heading font-extrabold text-2xl sm:text-4xl text-slate-900 dark:text-white mt-1">Latest Release Notes</h2>
-      <p class="text-sm text-slate-600 dark:text-slate-300 mt-2">Stay up to date with new features and platform enhancements in Salesforce Agentforce.</p>
+      <h2 class="font-heading font-extrabold text-2xl sm:text-4xl text-text-site mt-1">Latest Release Notes</h2>
+      <p class="text-sm text-muted-text mt-2">Stay up to date with new features and platform enhancements in Salesforce Agentforce.</p>
     </div>
 
     <!-- Timeline list -->
-    <div class="relative border-l border-slate-200 dark:border-slate-800 pl-6 ml-4 flex flex-col gap-6">
+    <div class="relative border-l border-border-site pl-6 ml-4 flex flex-col gap-6">
       {latestReleases.map((release) => (
         <div class="relative">
           <!-- Bullet dot -->
-          <span class="absolute -left-[31px] top-2 flex h-4 w-4 items-center justify-center rounded-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900">
+          <span class="absolute -left-[31px] top-2 flex h-4 w-4 items-center justify-center rounded-full border border-border-site bg-card-site">
             <span class="h-2 w-2 rounded-full bg-indigo-500"></span>
           </span>
-          <div class="flex flex-col gap-2 bg-white dark:bg-[#131B2A] border border-slate-200 dark:border-slate-800/90 rounded-xl p-5 hover:border-indigo-500/50 transition-all">
+          <div class="flex flex-col gap-2 bg-card-site border border-border-site rounded-xl p-5 hover:border-indigo-500/50 transition-all">
             <div class="flex items-center justify-between gap-4">
               <span class="text-xs font-mono font-bold text-indigo-600 dark:text-indigo-400">{release.data.version}</span>
-              <time class="text-xs text-slate-500 dark:text-slate-400">{release.data.pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'short' })}</time>
+              <time class="text-xs text-muted-text">{release.data.pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'short' })}</time>
             </div>
-            <h3 class="font-heading font-bold text-base text-slate-900 dark:text-white">{release.data.title}</h3>
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{release.data.description}</p>
+            <h3 class="font-heading font-bold text-base text-text-site">{release.data.title}</h3>
+            <p class="text-xs sm:text-sm text-muted-text leading-relaxed">{release.data.description}</p>
             <a href={`/releases/${getSlug(release.id)}`} class="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline mt-2 flex items-center gap-1">
               Read Complete Release Logs &rarr;
             </a>
@@ -331,10 +331,10 @@ const agentTemplates = [
   </section>
 
   <!-- Newsletter CTA Section -->
-  <section class="border-t border-slate-200 dark:border-slate-800/80 bg-slate-50 dark:bg-slate-900/40 py-16">
+  <section class="border-t border-border-site bg-muted-site/30 py-16">
     <div class="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8 flex flex-col items-center gap-5">
-      <h2 class="font-heading font-extrabold text-2xl sm:text-4xl text-slate-900 dark:text-white">Get Agentforce updates weekly</h2>
-      <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-xl font-normal leading-relaxed">
+      <h2 class="font-heading font-extrabold text-2xl sm:text-4xl text-text-site">Get Agentforce updates weekly</h2>
+      <p class="text-sm sm:text-base text-muted-text max-w-xl font-normal leading-relaxed">
         Join our developer list to receive guides, prompt snippets, configuration blueprints, and action updates directly to your inbox.
       </p>
       
@@ -350,7 +350,7 @@ const agentTemplates = [
           name="EMAIL" 
           placeholder="Enter your email address" 
           required
-          class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-3 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all shadow-sm"
+          class="w-full rounded-xl border border-border-site bg-card-site px-4 py-3 text-sm text-text-site placeholder:text-muted-text focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all shadow-sm"
         />
         <button 
           type="submit" 

@@ -21,6 +21,7 @@ export const NAV_ITEMS = [
   { label: "Interview", href: "/interview" },
   { label: "Release Notes", href: "/releases" },
   { label: "Resources", href: "/about#resources" },
+  { label: "Blog", href: "/blog" },
 ];
 
 // Footer Config

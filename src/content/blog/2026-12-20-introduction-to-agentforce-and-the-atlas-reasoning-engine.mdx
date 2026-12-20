@@ -1,0 +1,118 @@
+---
+title: "Introduction to Agentforce and the Atlas Reasoning Engine"
+description: "Daily Agentforce guide covering Introduction to Agentforce and the Atlas Reasoning Engine."
+author: "Agentforce Hub Expert"
+pubDate: 2026-12-20
+tags: ["agentforce", "salesforce", "daily-blog"]
+category: "Daily Blog"
+difficulty: "Intermediate"
+featured: false
+---
+
+# Introduction to Agentforce and the Atlas Reasoning Engine
+
+Salesforce development is evolving. For years, we have built deterministic systems using Apex triggers, Flow orchestrations, and LWC interfaces. If-then logic ruled our architecture. But generative AI changed user expectations, and traditional copilots—while helpful—often hallucinate or get stuck outside predefined guardrails.
+
+Enter **Agentforce** and the **Atlas Reasoning Engine**. 
+
+For Salesforce developers, this shifts our role from hardcoding business logic to architecting autonomous systems. Instead of writing rigid paths for every edge case, we define business context, APIs, and guardrails, letting Agentforce reason, plan, and execute multi-step tasks.
+
+Here is a technical look at how Agentforce and the Atlas Reasoning Engine work under the hood, and how you can start integrating them on `agentforce.mysalesforce.in`.
+
+---
+
+## What is Agentforce?
+
+Agentforce is a suite of autonomous AI agents embedded directly into the Salesforce platform. Unlike rigid bots that rely on static keyword matching or simple retrieval-augmented generation (RAG), Agentforce agents can handle complex, unstructured requests by breaking them down into actionable steps.
+
+At the core of this capability is the **Atlas Reasoning Engine**.
+
+## Under the Hood: The Atlas Reasoning Engine
+
+The Atlas Reasoning Engine is the deterministic-meets-probabilistic orchestration layer that powers Agentforce. When a user issues a prompt, Atlas doesn't just guess the next word; it executes an iterative loop:
+
+1. **Plan:** The engine analyzes the user's intent against available metadata (Apex classes, Flows, Prompt Templates, and data cloud objects). It breaks the request down into a sequence of logical steps.
+2. **Execute:** It invokes the appropriate tool—whether that’s running a SOQL query, triggering a Flow, or calling an external API via MuleSoft.
+3. **Evaluate (Refine):** After receiving the output, Atlas evaluates if the goal has been met. If an error occurs or data is missing, it dynamically adjusts its plan, tries a different approach, or asks the user for clarification.
+4. **Ground (Guardrails):** Throughout this loop, Atlas applies zero-data-retention security boundaries, ensuring PII is masked and actions adhere strictly to Salesforce sharing rules and profiles.
+
+---
+
+## Building Your First Agent Component: Connecting Apex to Atlas
+
+To make your Apex logic or Flows accessible to the Atlas Reasoning Engine, you expose them as **Actions**. Atlas inspects the descriptions and parameters you provide to decide *when* and *how* to invoke your code.
+
+Here is an example of an invocable Apex action designed to be picked up by Agentforce for checking inventory and placing a priority hold.
+
+```apex
+public class InventoryAgentAction {
+
+    public class InventoryRequest {
+        @InvocableVariable(required=true label='Product SKU')
+        public String sku;
+
+        @InvocableVariable(required=true label='Requested Quantity')
+        public Integer quantity;
+    }
+
+    public class InventoryResponse {
+        @InvocableVariable(label='Success')
+        public Boolean success;
+
+        @InvocableVariable(label='Status Message')
+        public String message;
+    }
+
+    @InvocableMethod(
+        label='Check and Hold Inventory'
+        description='Verifies stock levels for a given SKU and places a temporary hold if available.'
+        category='Agentforce Inventory'
+    )
+    public static List<InventoryResponse> holdInventory(List<InventoryRequest> requests) {
+        List<InventoryResponse> responses = new List<InventoryResponse>();
+        
+        for (InventoryRequest req : requests) {
+            InventoryResponse res = new InventoryResponse();
+            
+            // Perform deterministic business logic / DML
+            Warehouse_Inventory__c inv = [
+                SELECT Id, Quantity_Available__c 
+                FROM Warehouse_Inventory__c 
+                WHERE SKU__c = :req.sku 
+                LIMIT 1
+            ];
+            
+            if (inv != null && inv.Quantity_Available__c >= req.quantity) {
+                inv.Quantity_Available__c -= req.quantity;
+                update inv;
+                
+                res.success = true;
+                res.message = 'Successfully placed a hold on ' + req.quantity + ' units of ' + req.sku;
+            } else {
+                res.success = false;
+                res.message = 'Insufficient inventory for SKU: ' + req.sku;
+            }
+            
+            responses.add(res);
+        }
+        
+        return responses;
+    }
+}
+```
+
+### Developer Best Practices for Invocable Actions
+
+When writing Apex or configuring Flows for Agentforce, keep these rules in mind:
+* **Write Descriptive Labels:** The Atlas Reasoning Engine reads the `label` and `description` annotations to understand your code's capability. Avoid vague descriptions like `Process Data`. Use explicit ones like `Calculates shipping tax based on regional zip codes`.
+* **Handle Exceptions Gracefully:** If your Apex throws an unhandled exception, the reasoning loop can stall. Return structured error messages in your response objects so Atlas can read the failure and try an alternative path.
+* **Respect Governor Limits:** Because agents can loop and call actions multiple times within a single user session, ensure your SOQL and DML operations are bulkified and optimized.
+
+---
+
+## Key Takeaways
+
+* **Deterministic meets Probabilistic:** Agentforce combines the flexibility of LLMs with the safety and reliability of Salesforce metadata (Apex, Flows, APIs).
+* **Atlas is the Orchestrator:** The Atlas Reasoning Engine handles planning, tool selection, evaluation, and execution loops automatically.
+* **You Provide the Tools:** As a developer, your primary job is building robust, well-documented Invocable Apex Actions, Flows, and Prompt Templates that Atlas can orchestrate.
+* **Security First:** Guardrails and Salesforce sharing rules are naturally enforced, keeping enterprise data secure during autonomous agent execution.

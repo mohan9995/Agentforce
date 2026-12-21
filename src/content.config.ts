@@ -19,6 +19,7 @@ const baseSchema = z.object({
   related: z.array(z.string()).optional(),
   featured: z.boolean().default(false),
   difficulty: z.enum(["Beginner", "Intermediate", "Advanced"]).optional(),
+  coverImage: z.string().optional(),
 });
 
 // Define collections using the Glob Loader

@@ -29,6 +29,7 @@ Topic: "${topic}"
 Requirements:
 - Start with a brief, direct intro explaining why this matters for Salesforce developers.
 - Use clean H2/H3 sections, concrete steps, and a short Salesforce example (Apex, Flow, or config snippet) where helpful.
+- Include 1 to 2 valid Mermaid diagrams (using fenced \`\`\`mermaid blocks, such as flowchart LR/TD or sequenceDiagram) to visually explain the architecture, data flow, or execution lifecycle. Quote node labels that contain parentheses or special characters.
 - End with a concise "Key Takeaways" bullet list.
 - Output ONLY the MDX body (no YAML frontmatter, no outer markdown code fences).`;
 
@@ -55,6 +56,46 @@ if (!body) {
   process.exit(1);
 }
 
+// Optionally generate a hero cover image using Gemini Imagen (graceful fallback on error/quota)
+async function generateCoverImage(topicTitle, filename) {
+  const imagePrompt = `Minimalist modern dark-mode technical editorial illustration for a Salesforce Agentforce developer blog post titled "${topicTitle}". Clean geometric nodes, subtle indigo and cyan glowing accents, abstract AI architecture network diagram aesthetic, crisp vector style, no text or words in the image, 16:9 widescreen composition.`;
+  try {
+    const imgRes = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-002:predict?key=${API_KEY}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          instances: [{ prompt: imagePrompt }],
+          parameters: { sampleCount: 1, aspectRatio: '16:9' },
+        }),
+      }
+    );
+    if (!imgRes.ok) {
+      console.warn(`Image generation skipped (${imgRes.status}):`, await imgRes.text());
+      return null;
+    }
+    const imgData = await imgRes.json();
+    const b64 = imgData.predictions?.[0]?.bytesBase64Encoded;
+    if (!b64) {
+      console.warn('Image generation returned no image data; continuing without cover image.');
+      return null;
+    }
+    const imgDir = path.resolve('public/images/blog');
+    fs.mkdirSync(imgDir, { recursive: true });
+    const imgPath = path.join(imgDir, filename);
+    fs.writeFileSync(imgPath, Buffer.from(b64, 'base64'));
+    console.log(`Generated cover image: ${imgPath}`);
+    return `/images/blog/${filename}`;
+  } catch (err) {
+    console.warn('Image generation failed; continuing without cover image:', err.message);
+    return null;
+  }
+}
+
+const coverImage = await generateCoverImage(topic, `${today}-${slug}.png`);
+const coverLine = coverImage ? `coverImage: "${coverImage}"\n` : '';
+
 const safeTopic = topic.replace(/"/g, '\\"');
 const frontmatter = `---
 title: "${safeTopic}"
@@ -65,7 +106,7 @@ tags: ["agentforce", "salesforce", "daily-blog"]
 category: "Daily Blog"
 difficulty: "Intermediate"
 featured: false
----
+${coverLine}---
 
 `;
 

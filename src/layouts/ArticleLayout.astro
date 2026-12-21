@@ -16,7 +16,7 @@ interface Props {
 }
 
 const { entry, collectionName, headings } = Astro.props;
-const { title, description, author, pubDate, updatedDate, tags = [], faqs = [], related = [] } = entry.data;
+const { title, description, author, pubDate, updatedDate, tags = [], faqs = [], related = [], coverImage } = entry.data;
 
 // Dynamic Reading Time Calculation
 const wordsPerMinute = 225;
@@ -189,6 +189,14 @@ if (faqJsonLd) schemas.push(faqJsonLd);
             </div>
           )}
         </header>
+
+        {coverImage && (
+          <img
+            src={coverImage}
+            alt={title}
+            class="w-full rounded-2xl border border-slate-200 dark:border-slate-800 mb-8 shadow-sm object-cover aspect-video"
+          />
+        )}
 
         <!-- Markdown MDX Entry Body -->
         <div class="prose">

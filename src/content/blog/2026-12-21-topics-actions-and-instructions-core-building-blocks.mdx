@@ -1,0 +1,128 @@
+---
+title: "Topics, Actions, and Instructions: Core Building Blocks"
+description: "Daily Agentforce guide covering Topics, Actions, and Instructions: Core Building Blocks."
+author: "Agentforce Hub Expert"
+pubDate: 2026-12-21
+tags: ["agentforce", "salesforce", "daily-blog"]
+category: "Daily Blog"
+difficulty: "Intermediate"
+featured: false
+---
+
+# Topics, Actions, and Instructions: Core Building Blocks
+
+When building autonomous agents in Agentforce Hub (`agentforce.mysalesforce.in`), your success relies on how well you define three fundamental primitives: **Topics**, **Actions**, and **Instructions**. 
+
+If you treat these like traditional procedural code, your agent will hallucinate, trigger the wrong tools, or get stuck in conversation loops. For Salesforce developers, mastering these three blocks means shifting your mindset from imperative programming to declarative orchestration.
+
+Here is a practical breakdown of how to architect these core building blocks for production-ready agents.
+
+---
+
+## 1. Topics: The Agent's Contextual Boundaries
+
+Topics act as the functional domains or "namespaces" for your agent. Instead of throwing every possible capability into one giant prompt, you partition your agent's universe into distinct operational areas (e.g., *Billing Management*, *Case Escalation*, *Order Tracking*).
+
+### Why They Matter
+Topics prevent the Large Language Model (LLM) from getting overwhelmed. When a user sends a message, Agentforce evaluates the user's intent and routes it to the most relevant Topic. 
+
+### Best Practices for Definition
+* **Keep scope narrow:** A topic should handle one specific domain of business logic.
+* **Use clear, natural language names:** Avoid internal database naming conventions. Use `Manage_Subscriptions` instead of `Z_Cust_Sub_Obj_v2`.
+* **Define clear boundaries:** Ensure your topic descriptions explicitly state what the topic *does not* handle so the router can make clean handoffs.
+
+---
+
+## 2. Actions: Bridging AI to Salesforce Execution
+
+Actions are the executables. While Topics provide the conversational boundary, Actions give the agent the ability to "do" things in Salesforce—whether that is querying data, running an Apex transaction, or invoking an external MuleSoft API.
+
+Agentforce supports three primary types of actions:
+1. **Flows:** Declarative business processes (Screen Flows or Auto-launched Flows).
+2. **Apex Invocable Methods:** Custom programmatic logic for complex operations.
+3. **MuleSoft APIs:** Pre-integrated external endpoints.
+
+### Example: Defining an Invocable Apex Action
+To let an agent check real-time inventory and apply a loyalty discount, you expose an Apex method using `@InvocableMethod`.
+
+```apex
+public class InventoryAction {
+
+    public class Request {
+        @InvocableVariable(required=true label='Product SKU')
+        public String sku;
+
+        @InvocableVariable(required=true label='Customer Tier')
+        public String customerTier;
+    }
+
+    public class Result {
+        @InvocableVariable(label='Available Quantity')
+        public Integer availableQty;
+
+        @InvocableVariable(label='Applied Discount Percentage')
+        public Decimal discountPercent;
+    }
+
+    @InvocableMethod(label='Check Inventory and Calculate Discount' description='Retrieves current stock levels and determines allowed discount based on customer tier.')
+    public static List<Result> processInventory(List<Request> requests) {
+        List<Result> results = new List<Result>();
+        
+        for(Request req : requests) {
+            Result res = new Result();
+            // Business logic execution
+            res.availableQty = [SELECT Quantity__X FROM Product_Inventory__c WHERE SKU__c = :req.sku].Quantity__X;
+            res.discountPercent = (req.customerTier == 'VIP') ? 15.0 : 5.0;
+            results.add(res);
+        }
+        
+        return results;
+    }
+}
+```
+
+### Action Configuration Checklist
+* **Descriptive Labels and Descriptions:** The LLM reads the `@InvocableMethod` label and description to decide *when* and *how* to call the action. Write descriptions for the AI, not just humans (e.g., *"Use this action ONLY when the customer asks about stock availability or shipping delays"*).
+* **Handle Nulls Gracefully:** LLMs occasionally pass incomplete parameters. Ensure your Apex or Flow validates inputs before execution to prevent unhandled exceptions from bubbling up to the user chat interface.
+
+---
+
+## 3. Instructions: Steering Agent Behavior
+
+Instructions are the system prompts that dictate how an agent behaves within a Topic or when executing an Action. They establish tone, guardrails, step-by-step logic, and fallback behaviors.
+
+### Writing Effective Instructions
+Avoid vague instructions like *"Be helpful and polite."* Instead, use deterministic, rule-based directives.
+
+```text
+# Role and Objective
+You are a senior order management assistant for Acme Corp. Your goal is to help customers modify or track active orders.
+
+# Rules and Guardrails
+1. NEVER issue a refund exceeding $100 without invoking the 'Request_Manager_Approval' action.
+2. ALWAYS verify the customer's identity via email confirmation before providing tracking details.
+3. If an order SKU is not found, do not guess. Invoke the 'Search_Catalog_Fallback' action to find the closest match.
+4. Maintain a professional, concise tone. Do not use technical jargon or mention internal Salesforce IDs.
+```
+
+### Structuring Instructions for Clarity
+* Use markdown headers and numbered lists within your instruction blocks. LLMs parse structured text significantly better than dense paragraphs.
+* Explicitly define **Edge Cases** and **Failure Paths**. Tell the agent what to do when an action returns an error or empty dataset.
+
+---
+
+## Putting It All Together in Agentforce Hub
+
+When you configure an agent in `agentforce.mysalesforce.in`:
+1. **Create the Topic** for a specific use case (e.g., `Order_Management`).
+2. **Attach the Actions** relevant to that topic (like our `InventoryAction` and a tracking Flow).
+3. **Write the Instructions** that bind them together, telling the agent the exact conditions under which those actions should be triggered.
+
+---
+
+## Key Takeaways
+
+* **Topics provide context partitioning:** Keep domains narrow to improve routing accuracy and prevent LLM confusion.
+* **Actions are driven by metadata:** The quality of an action's description dictates whether the LLM selects it correctly. Write descriptions targeted at the AI model.
+* **Instructions require deterministic guardrails:** Use structured markdown, explicit conditional rules, and fallback paths instead of vague behavioral guidelines.
+* **Test iteratively:** Monitor agent execution logs in Agentforce Hub to refine how the LLM interprets your instruction boundaries against actual action outputs.

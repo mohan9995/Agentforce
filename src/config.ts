@@ -18,7 +18,14 @@ export const NAV_ITEMS = [
       { label: "Apex", href: "/actions?tag=Apex" },
     ]
   },
-  { label: "Interview", href: "/interview" },
+  {
+    label: "Interview",
+    href: "/interview-questions",
+    children: [
+      { label: "Interview Questions", href: "/interview-questions" },
+      { label: "Architect Guides", href: "/interview" },
+    ]
+  },
   { label: "Release Notes", href: "/releases" },
   { label: "Resources", href: "/about#resources" },
   { label: "Blog", href: "/blog" },

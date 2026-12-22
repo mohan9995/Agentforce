@@ -1,0 +1,545 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import rawQuestions from "../../data/interview-questions.json";
+
+interface InterviewQuestion {
+  id: number;
+  question: string;
+  answer: string;
+  category: string;
+  difficulty: "Beginner" | "Intermediate" | "Advanced";
+  topic?: string;
+  date: string;
+}
+
+// Sort newest first by date, then by id descending
+const questions: InterviewQuestion[] = [...(rawQuestions as InterviewQuestion[])].sort((a, b) => {
+  const dateDiff = b.date.localeCompare(a.date);
+  if (dateDiff !== 0) return dateDiff;
+  return b.id - a.id;
+});
+
+const categories = Array.from(new Set(questions.map((q) => q.category))).sort();
+const latestDate = questions.length > 0 ? questions[0].date : null;
+const formattedLatestDate = latestDate
+  ? new Date(`${latestDate}T00:00:00Z`).toLocaleDateString("en-US", {
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+      timeZone: "UTC",
+    })
+  : "—";
+---
+
+<BaseLayout
+  title="Agentforce Interview Questions"
+  description="Daily updated bank of Salesforce Agentforce interview questions and answers covering Atlas Reasoning Engine, Apex & Flow Actions, Prompt Builder, Data Cloud, and Security."
+>
+  <div class="mx-auto max-w-5xl px-6 py-14 sm:px-8 lg:px-12">
+    <!-- Hero Header -->
+    <div class="flex flex-col gap-5 border-b border-slate-200 dark:border-slate-800 pb-8 mb-8">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <span class="rounded-md border border-indigo-500/20 bg-indigo-500/10 px-2.5 py-0.5 text-xs font-mono font-semibold text-indigo-600 dark:text-indigo-400 tracking-wider uppercase">
+          Updated Daily
+        </span>
+        <span class="text-xs text-slate-500 dark:text-slate-400 font-mono">
+          5–10 new questions added every day
+        </span>
+      </div>
+
+      <h1 class="font-heading font-extrabold text-3xl sm:text-5xl tracking-tight text-slate-900 dark:text-white">
+        Interview Questions
+      </h1>
+
+      <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-3xl leading-relaxed font-normal">
+        A growing, searchable bank of practical Salesforce Agentforce interview questions with concise answers. Practice daily, filter by topic or difficulty, and expand answers when ready.
+      </p>
+
+      <!-- Stats Bar -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 pt-2 max-w-xl">
+        <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131B2A] px-4 py-3">
+          <div class="text-2xl font-heading font-extrabold text-slate-900 dark:text-white" id="stat-total">
+            {questions.length}
+          </div>
+          <div class="text-xs text-slate-500 dark:text-slate-400">Total Questions</div>
+        </div>
+        <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131B2A] px-4 py-3">
+          <div class="text-2xl font-heading font-extrabold text-slate-900 dark:text-white">
+            {categories.length}
+          </div>
+          <div class="text-xs text-slate-500 dark:text-slate-400">Categories</div>
+        </div>
+        <div class="col-span-2 sm:col-span-1 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131B2A] px-4 py-3">
+          <div class="text-lg font-heading font-bold text-slate-900 dark:text-white leading-8">
+            {formattedLatestDate}
+          </div>
+          <div class="text-xs text-slate-500 dark:text-slate-400">Latest Update</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Controls: Search, Difficulty, Page Size, Expand All -->
+    <div id="questions-top" class="flex flex-col gap-4 mb-6 scroll-mt-24">
+      <div class="flex flex-col sm:flex-row gap-3">
+        <!-- Search -->
+        <div class="relative flex-1">
+          <svg
+            class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input
+            id="iq-search"
+            type="search"
+            placeholder="Search questions, answers, or topics..."
+            class="w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131B2A] pl-10 pr-4 py-2.5 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none shadow-sm"
+          />
+        </div>
+
+        <!-- Difficulty Filter -->
+        <select
+          id="iq-difficulty"
+          aria-label="Filter by difficulty"
+          class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131B2A] px-3.5 py-2.5 text-sm text-slate-700 dark:text-slate-200 focus:border-indigo-500 focus:outline-none shadow-sm cursor-pointer"
+        >
+          <option value="all">All Difficulties</option>
+          <option value="Beginner">Beginner</option>
+          <option value="Intermediate">Intermediate</option>
+          <option value="Advanced">Advanced</option>
+        </select>
+
+        <!-- Per Page -->
+        <select
+          id="iq-per-page"
+          aria-label="Questions per page"
+          class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131B2A] px-3.5 py-2.5 text-sm text-slate-700 dark:text-slate-200 focus:border-indigo-500 focus:outline-none shadow-sm cursor-pointer"
+        >
+          <option value="5">5 / page</option>
+          <option value="10" selected>10 / page</option>
+          <option value="20">20 / page</option>
+        </select>
+      </div>
+
+      <!-- Category Pills + Expand/Collapse -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap gap-2" id="iq-categories">
+          <button
+            type="button"
+            data-category="all"
+            class="iq-cat-btn rounded-lg border border-indigo-500 bg-indigo-600 text-white px-3 py-1 text-xs font-medium transition-all cursor-pointer shadow-sm"
+          >
+            All ({questions.length})
+          </button>
+          {categories.map((cat) => {
+            const count = questions.filter((q) => q.category === cat).length;
+            return (
+              <button
+                type="button"
+                data-category={cat}
+                class="iq-cat-btn rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800/80 hover:border-indigo-500/50 hover:text-indigo-600 dark:hover:text-white px-3 py-1 text-xs text-slate-600 dark:text-slate-300 transition-all cursor-pointer shadow-sm"
+              >
+                {cat} ({count})
+              </button>
+            );
+          })}
+        </div>
+
+        <button
+          type="button"
+          id="iq-toggle-all"
+          class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-500 transition-colors cursor-pointer whitespace-nowrap"
+        >
+          Expand All Answers
+        </button>
+      </div>
+    </div>
+
+    <!-- Range Summary -->
+    <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mb-4 font-mono">
+      <span id="iq-summary">Loading questions...</span>
+      <span id="iq-page-indicator"></span>
+    </div>
+
+    <!-- Questions List (populated/paginated by client script; SSR fallback below) -->
+    <div id="iq-list" class="flex flex-col gap-4">
+      {questions.slice(0, 10).map((q) => {
+        const diffClass =
+          q.difficulty === "Beginner"
+            ? "border-emerald-500/25 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
+            : q.difficulty === "Advanced"
+              ? "border-rose-500/25 bg-rose-500/10 text-rose-700 dark:text-rose-400"
+              : "border-amber-500/25 bg-amber-500/10 text-amber-700 dark:text-amber-400";
+        return (
+          <details class="iq-card group rounded-2xl border border-slate-200 dark:border-slate-800/90 bg-white dark:bg-[#131B2A] open:border-indigo-500/50 open:shadow-lg open:shadow-indigo-500/5 transition-all">
+            <summary class="list-none cursor-pointer p-5 sm:p-6 flex flex-col gap-3 select-none">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="rounded-md border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 text-xs font-mono font-bold text-slate-600 dark:text-slate-300">
+                    Q#{q.id}
+                  </span>
+                  <span class={`rounded-md border px-2 py-0.5 text-xs font-mono font-semibold uppercase tracking-wider ${diffClass}`}>
+                    {q.difficulty}
+                  </span>
+                  <span class="rounded-md border border-indigo-500/20 bg-indigo-500/10 px-2 py-0.5 text-xs font-medium text-indigo-600 dark:text-indigo-400">
+                    {q.category}
+                  </span>
+                </div>
+                <time datetime={q.date} class="text-xs text-slate-500 dark:text-slate-400 font-mono">
+                  {q.date}
+                </time>
+              </div>
+              <div class="flex items-start justify-between gap-4">
+                <h2 class="font-heading font-bold text-base sm:text-lg text-slate-900 dark:text-white leading-snug group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                  {q.question}
+                </h2>
+                <span class="flex-shrink-0 mt-1 text-xs font-semibold text-indigo-600 dark:text-indigo-400 flex items-center gap-1">
+                  <span class="group-open:hidden">Show</span>
+                  <span class="hidden group-open:inline">Hide</span>
+                  <svg class="h-4 w-4 transition-transform group-open:rotate-180" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
+                  </svg>
+                </span>
+              </div>
+            </summary>
+            <div class="border-t border-slate-100 dark:border-slate-800/80 px-5 sm:px-6 py-4 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+              <div class="text-[11px] font-mono font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-1.5">
+                Recommended Answer
+              </div>
+              <p>{q.answer}</p>
+            </div>
+          </details>
+        );
+      })}
+    </div>
+
+    <!-- Empty State -->
+    <div
+      id="iq-empty"
+      class="hidden rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-10 text-center"
+    >
+      <p class="text-sm text-slate-600 dark:text-slate-300 mb-4">
+        No interview questions match your current filters.
+      </p>
+      <button
+        type="button"
+        id="iq-reset"
+        class="rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 text-xs font-bold transition-all cursor-pointer"
+      >
+        Reset Filters
+      </button>
+    </div>
+
+    <!-- Pagination Controls -->
+    <nav
+      id="iq-pagination"
+      aria-label="Interview questions pagination"
+      class="mt-10 flex flex-wrap items-center justify-center gap-2"
+    ></nav>
+
+    <!-- Link to Architect Guides -->
+    <div class="mt-14 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131B2A] p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div>
+        <h2 class="font-heading font-bold text-lg text-slate-900 dark:text-white">
+          Looking for deep-dive architectural scenarios?
+        </h2>
+        <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">
+          Explore our long-form Architect Interview Guides with Mermaid diagrams and full walkthroughs.
+        </p>
+      </div>
+      <a
+        href="/interview"
+        class="flex-shrink-0 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white px-5 py-2.5 text-sm font-bold transition-all shadow-sm shadow-indigo-600/20"
+      >
+        View Architect Guides &rarr;
+      </a>
+    </div>
+  </div>
+
+  <!-- Embed questions JSON safely for client-side search, filtering, and pagination -->
+  <script
+    id="iq-data"
+    type="application/json"
+    set:html={JSON.stringify(questions).replace(/</g, "\\u003c")}
+  />
+
+  <script>
+    interface QuestionItem {
+      id: number;
+      question: string;
+      answer: string;
+      category: string;
+      difficulty: "Beginner" | "Intermediate" | "Advanced";
+      topic?: string;
+      date: string;
+    }
+
+    const dataEl = document.getElementById("iq-data");
+    const listEl = document.getElementById("iq-list");
+    const emptyEl = document.getElementById("iq-empty");
+    const paginationEl = document.getElementById("iq-pagination");
+    const summaryEl = document.getElementById("iq-summary");
+    const pageIndicatorEl = document.getElementById("iq-page-indicator");
+    const searchInput = document.getElementById("iq-search") as HTMLInputElement | null;
+    const difficultySelect = document.getElementById("iq-difficulty") as HTMLSelectElement | null;
+    const perPageSelect = document.getElementById("iq-per-page") as HTMLSelectElement | null;
+    const toggleAllBtn = document.getElementById("iq-toggle-all");
+    const resetBtn = document.getElementById("iq-reset");
+    const topAnchor = document.getElementById("questions-top");
+    const catButtons = Array.from(document.querySelectorAll<HTMLButtonElement>(".iq-cat-btn"));
+
+    if (dataEl && listEl && paginationEl && summaryEl && pageIndicatorEl) {
+      const allQuestions: QuestionItem[] = JSON.parse(dataEl.textContent || "[]");
+
+      const params = new URLSearchParams(window.location.search);
+      let currentPage = Math.max(1, parseInt(params.get("page") || "1", 10) || 1);
+      let perPage = [5, 10, 20].includes(parseInt(params.get("perPage") || "10", 10))
+        ? parseInt(params.get("perPage") || "10", 10)
+        : 10;
+      let activeCategory = params.get("category") || "all";
+      let activeDifficulty = params.get("difficulty") || "all";
+      let searchQuery = params.get("q") || "";
+      let allExpanded = false;
+
+      if (searchInput) searchInput.value = searchQuery;
+      if (difficultySelect) difficultySelect.value = activeDifficulty;
+      if (perPageSelect) perPageSelect.value = String(perPage);
+
+      function escapeHtml(str: string): string {
+        return str
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function formatText(str: string): string {
+        return escapeHtml(str).replace(
+          /`([^`]+)`/g,
+          '<code class="rounded bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 font-mono text-[0.85em] text-indigo-700 dark:text-indigo-300">$1</code>'
+        );
+      }
+
+      function difficultyClasses(diff: string): string {
+        if (diff === "Beginner") {
+          return "border-emerald-500/25 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400";
+        }
+        if (diff === "Advanced") {
+          return "border-rose-500/25 bg-rose-500/10 text-rose-700 dark:text-rose-400";
+        }
+        return "border-amber-500/25 bg-amber-500/10 text-amber-700 dark:text-amber-400";
+      }
+
+      function updateCategoryStyles() {
+        for (const btn of catButtons) {
+          const isActive = btn.dataset.category === activeCategory;
+          btn.className = isActive
+            ? "iq-cat-btn rounded-lg border border-indigo-500 bg-indigo-600 text-white px-3 py-1 text-xs font-medium transition-all cursor-pointer shadow-sm"
+            : "iq-cat-btn rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800/80 hover:border-indigo-500/50 hover:text-indigo-600 dark:hover:text-white px-3 py-1 text-xs text-slate-600 dark:text-slate-300 transition-all cursor-pointer shadow-sm";
+        }
+      }
+
+      function getFiltered(): QuestionItem[] {
+        const q = searchQuery.trim().toLowerCase();
+        return allQuestions.filter((item) => {
+          if (activeCategory !== "all" && item.category !== activeCategory) return false;
+          if (activeDifficulty !== "all" && item.difficulty !== activeDifficulty) return false;
+          if (q) {
+            const haystack = `${item.question} ${item.answer} ${item.category} ${item.topic || ""}`.toLowerCase();
+            if (!haystack.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+
+      function syncUrl() {
+        const next = new URLSearchParams();
+        if (currentPage > 1) next.set("page", String(currentPage));
+        if (perPage !== 10) next.set("perPage", String(perPage));
+        if (activeCategory !== "all") next.set("category", activeCategory);
+        if (activeDifficulty !== "all") next.set("difficulty", activeDifficulty);
+        if (searchQuery.trim()) next.set("q", searchQuery.trim());
+        const qs = next.toString();
+        const url = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
+        window.history.replaceState({}, "", url);
+      }
+
+      function buildPageNumbers(current: number, total: number): (number | "...")[] {
+        if (total <= 7) {
+          return Array.from({ length: total }, (_, i) => i + 1);
+        }
+        const pages: (number | "...")[] = [1];
+        if (current > 3) pages.push("...");
+        const start = Math.max(2, current - 1);
+        const end = Math.min(total - 1, current + 1);
+        for (let p = start; p <= end; p++) pages.push(p);
+        if (current < total - 2) pages.push("...");
+        pages.push(total);
+        return pages;
+      }
+
+      function render(scrollTop = false) {
+        const filtered = getFiltered();
+        const total = filtered.length;
+        const totalPages = Math.max(1, Math.ceil(total / perPage));
+        if (currentPage > totalPages) currentPage = totalPages;
+
+        const startIdx = (currentPage - 1) * perPage;
+        const endIdx = Math.min(startIdx + perPage, total);
+        const pageItems = filtered.slice(startIdx, endIdx);
+
+        updateCategoryStyles();
+        syncUrl();
+
+        if (total === 0) {
+          listEl.innerHTML = "";
+          if (emptyEl) emptyEl.classList.remove("hidden");
+          summaryEl.textContent = "Showing 0 questions";
+          pageIndicatorEl.textContent = "";
+          paginationEl.innerHTML = "";
+          return;
+        }
+
+        if (emptyEl) emptyEl.classList.add("hidden");
+        summaryEl.textContent = `Showing ${startIdx + 1}–${endIdx} of ${total} question${total === 1 ? "" : "s"}`;
+        pageIndicatorEl.textContent = `Page ${currentPage} of ${totalPages}`;
+
+        listEl.innerHTML = pageItems
+          .map(
+            (q) => `
+          <details ${allExpanded ? "open" : ""} class="iq-card group rounded-2xl border border-slate-200 dark:border-slate-800/90 bg-white dark:bg-[#131B2A] open:border-indigo-500/50 open:shadow-lg open:shadow-indigo-500/5 transition-all">
+            <summary class="list-none cursor-pointer p-5 sm:p-6 flex flex-col gap-3 select-none">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="rounded-md border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 text-xs font-mono font-bold text-slate-600 dark:text-slate-300">
+                    Q#${q.id}
+                  </span>
+                  <span class="rounded-md border px-2 py-0.5 text-xs font-mono font-semibold uppercase tracking-wider ${difficultyClasses(q.difficulty)}">
+                    ${escapeHtml(q.difficulty)}
+                  </span>
+                  <span class="rounded-md border border-indigo-500/20 bg-indigo-500/10 px-2 py-0.5 text-xs font-medium text-indigo-600 dark:text-indigo-400">
+                    ${escapeHtml(q.category)}
+                  </span>
+                </div>
+                <time datetime="${escapeHtml(q.date)}" class="text-xs text-slate-500 dark:text-slate-400 font-mono">
+                  ${escapeHtml(q.date)}
+                </time>
+              </div>
+              <div class="flex items-start justify-between gap-4">
+                <h2 class="font-heading font-bold text-base sm:text-lg text-slate-900 dark:text-white leading-snug group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                  ${formatText(q.question)}
+                </h2>
+                <span class="flex-shrink-0 mt-1 text-xs font-semibold text-indigo-600 dark:text-indigo-400 flex items-center gap-1">
+                  <span class="group-open:hidden">Show</span>
+                  <span class="hidden group-open:inline">Hide</span>
+                  <svg class="h-4 w-4 transition-transform group-open:rotate-180" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
+                  </svg>
+                </span>
+              </div>
+            </summary>
+            <div class="border-t border-slate-100 dark:border-slate-800/80 px-5 sm:px-6 py-4 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+              <div class="text-[11px] font-mono font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-1.5">
+                Recommended Answer
+              </div>
+              <p>${formatText(q.answer)}</p>
+            </div>
+          </details>
+        `
+          )
+          .join("");
+
+        // Render pagination only if more than 1 page
+        if (totalPages <= 1) {
+          paginationEl.innerHTML = "";
+        } else {
+          const pages = buildPageNumbers(currentPage, totalPages);
+          const btnBase =
+            "inline-flex items-center justify-center min-w-[2.25rem] h-9 px-3 rounded-xl border text-xs font-semibold transition-all cursor-pointer";
+          const normalClass =
+            "border-slate-200 dark:border-slate-800 bg-white dark:bg-[#131B2A] text-slate-700 dark:text-slate-200 hover:border-indigo-500/50 hover:text-indigo-600 dark:hover:text-indigo-400";
+          const activeClass =
+            "border-indigo-600 bg-indigo-600 text-white shadow-sm shadow-indigo-600/20";
+          const disabledClass =
+            "border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900 text-slate-400 dark:text-slate-600 cursor-not-allowed";
+
+          const prevBtn = `<button type="button" data-page="${currentPage - 1}" ${currentPage === 1 ? "disabled" : ""} class="${btnBase} ${currentPage === 1 ? disabledClass : normalClass}">&larr; Prev</button>`;
+          const nextBtn = `<button type="button" data-page="${currentPage + 1}" ${currentPage === totalPages ? "disabled" : ""} class="${btnBase} ${currentPage === totalPages ? disabledClass : normalClass}">Next &rarr;</button>`;
+          const pageBtns = pages
+            .map((p) => {
+              if (p === "...") {
+                return `<span class="px-1.5 text-xs text-slate-400 font-mono">...</span>`;
+              }
+              return `<button type="button" data-page="${p}" ${p === currentPage ? 'aria-current="page"' : ""} class="${btnBase} ${p === currentPage ? activeClass : normalClass}">${p}</button>`;
+            })
+            .join("");
+
+          paginationEl.innerHTML = `${prevBtn}${pageBtns}${nextBtn}`;
+        }
+
+        if (scrollTop && topAnchor) {
+          topAnchor.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+
+      paginationEl.addEventListener("click", (e) => {
+        const target = (e.target as HTMLElement).closest<HTMLButtonElement>("button[data-page]");
+        if (!target || target.disabled) return;
+        const page = parseInt(target.dataset.page || "1", 10);
+        if (page && page !== currentPage) {
+          currentPage = page;
+          render(true);
+        }
+      });
+
+      for (const btn of catButtons) {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.category || "all";
+          currentPage = 1;
+          render(false);
+        });
+      }
+
+      searchInput?.addEventListener("input", () => {
+        searchQuery = searchInput.value;
+        currentPage = 1;
+        render(false);
+      });
+
+      difficultySelect?.addEventListener("change", () => {
+        activeDifficulty = difficultySelect.value;
+        currentPage = 1;
+        render(false);
+      });
+
+      perPageSelect?.addEventListener("change", () => {
+        perPage = parseInt(perPageSelect.value, 10) || 10;
+        currentPage = 1;
+        render(false);
+      });
+
+      toggleAllBtn?.addEventListener("click", () => {
+        allExpanded = !allExpanded;
+        const cards = listEl.querySelectorAll<HTMLDetailsElement>("details.iq-card");
+        cards.forEach((c) => (c.open = allExpanded));
+        toggleAllBtn.textContent = allExpanded ? "Collapse All Answers" : "Expand All Answers";
+      });
+
+      resetBtn?.addEventListener("click", () => {
+        activeCategory = "all";
+        activeDifficulty = "all";
+        searchQuery = "";
+        currentPage = 1;
+        if (searchInput) searchInput.value = "";
+        if (difficultySelect) difficultySelect.value = "all";
+        render(false);
+      });
+
+      render(false);
+    }
+  </script>
+</BaseLayout>

@@ -1,0 +1,92 @@
+[
+  {
+    "id": 10,
+    "question": "How do you prevent an Agentforce agent from retrying a failed action with fabricated inputs or hallucinating a success confirmation?",
+    "answer": "Return structured outputs from every Flow or Apex action (`isSuccess` boolean, `errorCode`, and `errorMessage`). Add explicit topic instructions stating that when `isSuccess` is `false`, the agent must report the exact error and must not retry with invented values or claim completion. Pair this with pre/post-invocation validation in Flow or Apex to verify persisted record state.",
+    "category": "Guardrails & Trust",
+    "difficulty": "Advanced",
+    "topic": "Agentforce Fundamentals and the Atlas Reasoning Engine",
+    "date": "2026-12-22"
+  },
+  {
+    "id": 9,
+    "question": "When an agent topic has too many actions (for example, 30+), latency spikes and context limits are hit. How do you refactor it?",
+    "answer": "Split the monolithic topic into smaller, well-scoped domain topics (such as Billing, Order Tracking, and Returns) with roughly 5–12 actions each. Write mutually exclusive classification descriptions and scope statements so the Atlas Reasoning Engine routes each turn to only the relevant topic, reducing prompt token count, tool ambiguity, and response latency.",
+    "category": "Topics & Actions",
+    "difficulty": "Intermediate",
+    "topic": "Agentforce Fundamentals and the Atlas Reasoning Engine",
+    "date": "2026-12-22"
+  },
+  {
+    "id": 8,
+    "question": "What role does the Atlas Reasoning Engine play during a single user turn in Agentforce?",
+    "answer": "The Atlas Reasoning Engine evaluates the user's utterance against conversation history, selects the matching Topic, builds an execution plan, chooses and invokes the required Actions (Flow, Apex, Prompt Template, or Retriever), evaluates the action outputs in a reasoning loop, and generates a grounded, policy-compliant response before returning it to the user.",
+    "category": "Atlas Reasoning",
+    "difficulty": "Beginner",
+    "topic": "Agentforce Fundamentals and the Atlas Reasoning Engine",
+    "date": "2026-12-22"
+  },
+  {
+    "id": 7,
+    "question": "How does Agentforce differ from traditional deterministic Einstein Bots?",
+    "answer": "Traditional Einstein Bots rely on rigid, pre-authored dialog trees, intent training utterances, and explicit branching rules. Agentforce uses LLM-driven dynamic reasoning (the Atlas Reasoning Engine) anchored by natural-language Topics, Instructions, and reusable Actions. It can handle multi-intent queries, extract parameters conversationally, and plan action sequences without manually wiring every branch.",
+    "category": "Atlas Reasoning",
+    "difficulty": "Beginner",
+    "topic": "Agentforce Fundamentals and the Atlas Reasoning Engine",
+    "date": "2026-12-22"
+  },
+  {
+    "id": 6,
+    "question": "When should you implement an Agentforce action using Apex (`@InvocableMethod`) instead of an Autolaunched Flow?",
+    "answer": "Use Apex when you need complex algorithmic logic, custom JSON/callout parsing, bulkified SOQL/DML optimization, strict exception handling with typed wrappers, or unit-testable enterprise integrations. Prefer Autolaunched Flow for declarative CRM record operations, simple branching, and actions that admins need to maintain quickly without code deployments.",
+    "category": "Apex Actions",
+    "difficulty": "Intermediate",
+    "topic": "Agentforce Fundamentals and the Atlas Reasoning Engine",
+    "date": "2026-12-22"
+  },
+  {
+    "id": 5,
+    "question": "Why are clear `description` attributes on Invocable Method inputs and outputs critical for Agentforce?",
+    "answer": "The Atlas Reasoning Engine reads action descriptions, input descriptions, and output descriptions as part of its prompt schema to decide which action to call and how to populate parameters. Vague descriptions lead to wrong action selection, missing inputs, or malformed values. Write descriptions that state the action's exact purpose, expected format, and when it should or should not be used.",
+    "category": "Topics & Actions",
+    "difficulty": "Intermediate",
+    "topic": "Agentforce Fundamentals and the Atlas Reasoning Engine",
+    "date": "2026-12-22"
+  },
+  {
+    "id": 4,
+    "question": "How does grounding with Data Cloud Retrievers reduce hallucinations in customer-facing agents?",
+    "answer": "Data Cloud Retrievers perform semantic/hybrid search over indexed unstructured content (such as Knowledge articles, PDFs, or policy docs) and inject only the most relevant snippets into the prompt context. Because the LLM synthesizes answers from retrieved, authoritative chunks rather than parametric memory, factual accuracy improves and responses can include source citations.",
+    "category": "Data Cloud & RAG",
+    "difficulty": "Intermediate",
+    "topic": "Agentforce Fundamentals and the Atlas Reasoning Engine",
+    "date": "2026-12-22"
+  },
+  {
+    "id": 3,
+    "question": "What security protections does the Einstein Trust Layer provide automatically for Agentforce calls?",
+    "answer": "The Einstein Trust Layer enforces zero data retention with external LLM providers, dynamic data masking for sensitive PII before prompts leave Salesforce, prompt defense against injection attacks, toxicity scoring on generated outputs, and immutable audit logging of prompts, responses, and masking events for compliance monitoring.",
+    "category": "Security & Trust",
+    "difficulty": "Beginner",
+    "topic": "Agentforce Fundamentals and the Atlas Reasoning Engine",
+    "date": "2026-12-22"
+  },
+  {
+    "id": 2,
+    "question": "How should you enforce record-level and field-level security (CRUD/FLS) for an Agentforce agent?",
+    "answer": "Assign the agent user a dedicated least-privilege Permission Set granting only the required object, field, Flow, and Apex class access. In Apex actions, use `with sharing` and `WITH USER_MODE` (or `Security.stripInaccessible`) so the agent can never expose or modify records outside its authorized scope, and never elevate permissions unnecessarily with `without sharing`.",
+    "category": "Security & Trust",
+    "difficulty": "Advanced",
+    "topic": "Agentforce Fundamentals and the Atlas Reasoning Engine",
+    "date": "2026-12-22"
+  },
+  {
+    "id": 1,
+    "question": "How do you debug why an agent picked the wrong topic or failed to invoke an expected action in Agentforce Builder?",
+    "answer": "Inspect the Plan/Reasoning trace in Agentforce Builder's preview debugger. Check (1) the topic classification step to see if descriptions overlap, (2) the extracted input variables to verify all required parameters were collected, (3) the raw action input/output payload for exceptions or null values, and (4) whether conflicting instructions caused the engine to skip or reroute the action.",
+    "category": "Testing & Debugging",
+    "difficulty": "Intermediate",
+    "topic": "Agentforce Fundamentals and the Atlas Reasoning Engine",
+    "date": "2026-12-22"
+  }
+]

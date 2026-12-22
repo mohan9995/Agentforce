@@ -1,0 +1,20 @@
+{
+  "nextIndex": 1,
+  "topics": [
+    "Agentforce Fundamentals and the Atlas Reasoning Engine",
+    "Topics, Actions, and Instructions Design Patterns",
+    "Apex Invocable Methods and Custom Actions",
+    "Autolaunched Flows and Agentforce Action Orchestration",
+    "Prompt Builder: Flex, Field Generation, and Sales Email Templates",
+    "Data Cloud Retrievers, Search Indexes, and RAG Grounding",
+    "Einstein Trust Layer, Guardrails, and Hallucination Prevention",
+    "Security, Permissions, Profiles, and Data Access for Agents",
+    "Testing, Reasoning Logs, and Debugging in Agentforce Builder",
+    "ALM, Sandboxes, Metadata, and Production Deployment",
+    "Service Agent vs Sales Agent vs Employee Agent Architectures",
+    "External Services, REST APIs, and MCP Connectors",
+    "Context Window Optimization, Latency, and Governor Limits",
+    "Multi-Turn Conversations, Escalation, and Omni-Channel Handoffs",
+    "Error Handling, Fallbacks, and Structured Action Outputs"
+  ]
+}

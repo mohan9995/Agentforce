@@ -1,0 +1,131 @@
+---
+title: "Designing Effective Agentforce Topics with Clear Scope"
+description: "Daily Agentforce guide covering Designing Effective Agentforce Topics with Clear Scope."
+author: "Agentforce Hub Expert"
+pubDate: 2026-12-22
+tags: ["agentforce", "salesforce", "daily-blog"]
+category: "Daily Blog"
+difficulty: "Intermediate"
+featured: false
+---
+
+## Introduction
+
+In Agentforce implementations, the **Topic** is the foundational unit of execution. Think of a Topic as a specialized domain model or a microservice within your conversational architecture. If your topics are too broad, the Large Language Model (LLM) struggles with intent resolution and hallucinates execution paths. If they are too narrow, the agent spends its time bouncing between conversational handoffs instead of solving user problems.
+
+For Salesforce developers, designing an effective Agentforce topic requires treating agent instructions and action assignments with the same rigor you would apply to writing Apex trigger dispatchers or REST API routing tables. A well-scoped topic ensures predictable grounding, precise instruction adherence, and clean handoffs.
+
+---
+
+## What is an Agentforce Topic?
+
+An Agentforce Topic encapsulates three core elements:
+1. **Natural Language Scope:** Instructions and descriptions that tell the LLM *when* to enter this topic.
+2. **Deterministic Actions:** Apex classes, Flows, and Prompt Templates scoped exclusively to that topic.
+3. **Conversational Guardrails:** Context retention rules and parameters specific to the domain.
+
+```mermaid
+flowchart TD
+    User["User Utterance"] --> Router["Agentforce Root Router"]
+    Router --> TopicA["Topic: Order Management (\"Handle returns, tracking\")"]
+    Router --> TopicB["Topic: Account Management (\"Update address, contacts\")"]
+    
+    TopicA --> Action1["Flow: Get Order Details"]
+    TopicA --> Action2["Apex: Process Return API"]
+    
+    TopicB --> Action3["Flow: Update Contact Info"]
+```
+
+---
+
+## Step 1: Define Atomic Domain Boundaries
+
+When building on `agentforce.mysalesforce.in`, avoid creating a catch-all "General Support" topic. Instead, map your topics directly to distinct business domains or Salesforce objects. 
+
+### The Anti-Pattern
+* **Topic Name:** `Customer_Help`
+* **Description:** "Helps customers with anything they need regarding orders, accounts, or products."
+* **Result:** The LLM receives too many overlapping action definitions, leading to high latency and incorrect action selection.
+
+### The Best Practice
+* **Topic Name:** `Order_Tracking`
+* **Description:** "Use this topic exclusively when the user asks about shipment status, delivery dates, carrier tracking numbers, or delayed orders."
+* **Result:** The LLM isolates the context, loading only the variables and actions relevant to fulfillment.
+
+---
+
+## Step 2: Write Precision Instructions
+
+Agent instructions are effectively system prompts evaluated at runtime. Vague instructions cause the agent to wander. Use strict, deterministic constraints in your topic setup.
+
+Here is an example of production-grade instructions for a billing topic:
+
+```text
+You are the Billing and Invoicing Specialist. 
+Your scope is strictly limited to viewing invoices, explaining line items, and processing credit card payments via integrated Apex actions.
+
+Rules:
+1. Never modify customer account details or shipping addresses; hand off to the Account_Management topic for those requests.
+2. Do not quote refund policies without first invoking the "Get_Return_Policy" Flow.
+3. If a user asks for a payment extension, you must collect the invoice ID before triggering the extension action.
+```
+
+---
+
+## Step 3: Implement Clean Topic Handoffs
+
+In complex enterprise scenarios, users will shift intents mid-conversation. Agentforce handles this via topic transitions. Your architecture must define clear routing paths to prevent infinite loops between topics.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant U as User
+    participant A as Root Agent
+    participant T1 as Order_Tracking Topic
+    participant T2 as Billing Topic
+
+    U->>A: "Where is my refund for order #1049?"
+    A->>T1: Route to Order_Tracking
+    T1->>T1: Run "Get_Order_Status" (Status: Delivered, Refund Pending)
+    T1->>U: "Your order was delivered. However, refund processing is handled by billing."
+    Note over T1,T2: Context preservation during handoff
+    T1->>T2: Handoff Context (AccountId, OrderId)
+    T2->>U: "I see order #1049. Would you like me to check the status of your refund credit?"
+```
+
+---
+
+## Step 4: Constrain Action Availability
+
+Do not assign every available Flow or Invocable Apex action to a single topic. Apply the principle of least privilege to your agent configuration.
+
+If you have an Apex Invocable method designed to process high-value transactions, restrict its assignment strictly to the authenticated, secure payment topic.
+
+```java
+public class OrderActionController {
+
+    @InvocableMethod(
+        label='Process Secure Refund', 
+        description='Executes a payment gateway refund. Restricted to Billing Topic only.'
+    )
+    public static List<RefundResult> processRefund(List<RefundRequest> requests) {
+        // Guardrail validation in code
+        RefundRequest req = requests[0];
+        if (String.isBlank(req.invoiceId)) {
+            throw new FlowException('Invoice ID is required for audit compliance.');
+        }
+        
+        // Execute integration logic...
+        return results;
+    }
+}
+```
+
+---
+
+## Key Takeaways
+
+* **Narrow the Scope:** Design topics around specific business workflows (e.g., Returns, Invoicing, Profile Updates) rather than broad functional areas.
+* **Write Explicit Instructions:** Use system prompts within topic configurations to define what an agent *cannot* do, preventing cross-domain hallucinations.
+* **Enforce Handoff Rules:** Explicitly state when an agent should transition to another topic, ensuring smooth context passing across Salesforce objects.
+* **Audit Action Assignments:** Limit Invocable Apex and Flow availability to the exact topics that require them, adhering to the principle of least privilege.

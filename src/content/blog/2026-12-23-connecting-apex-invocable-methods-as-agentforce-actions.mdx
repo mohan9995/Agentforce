@@ -1,0 +1,70 @@
+---
+title: "Connecting Apex Invocable Methods as Agentforce Actions"
+description: "Daily Agentforce guide covering Connecting Apex Invocable Methods as Agentforce Actions."
+author: "Agentforce Hub Expert"
+pubDate: 2026-12-23
+tags: ["agentforce", "salesforce", "daily-blog"]
+category: "Daily Blog"
+difficulty: "Intermediate"
+featured: false
+---
+
+Agentforce Hub is transforming how Salesforce developers extend autonomous agent capabilities. While Agentforce comes packed with standard actions, real-world business logic often lives in custom Apex. By exposing your existing or new Apex code as Invocable Methods, you can seamlessly bridge custom backend logic with Agentforce's reasoning engine.
+
+In this post, we will walk through how to bridge standard Apex code to Agentforce actions via Invocable Methods, ensuring your agents can execute deterministic logic safely and accurately.
+
+## Architecture and Execution Lifecycle
+
+When an end-user interacts with an Agentforce agent, the system evaluates the conversation context against available actions. If the agent determines it needs data or actions from your org, it invokes the designated Apex Invocable Method, processes the response, and translates it back into natural language.
+
+```mermaid
+flowchart LR
+    A["User Prompt"] --> B["Agentforce Reasoning Engine"]
+    B --> C["Apex Invocable Action"]
+    C --> D["Salesforce Database / External API"]
+    D --> C
+    C --> B
+    B --> E["Natural Language Response"]
+```
+
+## Step 1: Writing the Invocable Method
+
+To make an Apex method available to Agentforce, it must be annotated with `@InvocableMethod`. Additionally, you must provide clear metadata (`label` and `description`) because the Agentforce reasoning engine uses these strings to decide *when* and *how* to invoke your action.
+
+Here is a practical example of a service class that looks up a customer's active account status and open cases:
+
+```apex
+public with sharing class CustomerSupportAction {
+
+    public class SupportRequest {
+        @InvocableVariable(required=true description="The email address of the customer")
+        public String customerEmail;
+    }
+
+    public class SupportResponse {
+        @InvocableVariable(description="Summary of the customer's support status")
+        public String statusSummary;
+    }
+
+    @InvocableMethod(
+        label="Get Customer Support Status"
+        description="Retrieves account status and open case counts for a given customer email."
+    )
+    public static List<SupportResponse> getCustomerStatus(List<SupportRequest> requests) {
+        List<SupportResponse> responses = new List<SupportResponse>();
+        
+        for (SupportRequest req : requests) {
+            SupportResponse res = new SupportResponse();
+            
+            // Query logic for contacts and cases
+            List<Contact> contacts = [
+                SELECT Account.Name, Account.Id, 
+                       (SELECT Id, Status FROM Cases WHERE IsClosed = false) 
+                FROM Contact 
+                WHERE Email = :req.customerEmail 
+                LIMIT 1
+            ];
+            
+            if (!contacts.isEmpty()) {
+                Contact c = contacts[0];
+                Integer

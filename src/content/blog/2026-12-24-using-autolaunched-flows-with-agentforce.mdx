@@ -1,0 +1,48 @@
+---
+title: "Using Autolaunched Flows with Agentforce"
+description: "Daily Agentforce guide covering Using Autolaunched Flows with Agentforce."
+author: "Agentforce Hub Expert"
+pubDate: 2026-12-24
+tags: ["agentforce", "salesforce", "daily-blog"]
+category: "Daily Blog"
+difficulty: "Intermediate"
+featured: false
+---
+
+Salesforce Agentforce shifts the paradigm from traditional prompt-only chatbots to autonomous agents driven by trusted enterprise metadata. For Salesforce developers, this means the real power of an agent doesn't come from static LLM prompts—it comes from connecting agents directly to your backend logic using **Autolaunched Flows**. 
+
+By orchestrating Autolaunched Flows as Agent Actions, you can turn your agent from a conversational assistant into an active workflow executor that can query, create, update, and delete data securely within your Salesforce org.
+
+---
+
+## Why Autolaunched Flows?
+
+In Agentforce, an **Action** represents a capability you grant to the agent. While you can invoke Apex directly, Autolaunched Flows offer several distinct advantages for developers:
+- **Declarative Guardrails:** Built-in fault paths, loops, and decision logic handle edge cases visually without writing custom error-handling Apex.
+- **Asynchronous & Synchronous Options:** Run long-running processes or immediate database mutations reliably.
+- **Low-Code/Pro-Code Bridge:** Admins can tweak parameters, while developers build the robust underlying logic.
+- **Native Context Awareness:** Flows automatically map inputs from the agent's natural language understanding (NLU) model based on your parameter descriptions.
+
+---
+
+## Architectural Lifecycle
+
+When a user interacts with an Agentforce agent, the agent evaluates whether it needs to invoke an external action to answer a prompt or complete a task. 
+
+```mermaid
+flowchart TD
+    A["User Prompt"] --> B["Agentforce NLU Engine"]
+    B --> C{"Action Required?"}
+    C -- Yes --> D["Map Inputs to Flow Variables"]
+    D --> E["Execute Autolaunched Flow"]
+    E --> F["Perform Logic / DML Operations"]
+    F --> G["Return Outputs to Agent"]
+    G --> H["Synthesize Response to User"]
+    C -- No --> H
+```
+
+---
+
+## Step-by-Step Implementation Guide
+
+To expose an Autolaunched Flow to Agentforce, you must ensure your Flow inputs

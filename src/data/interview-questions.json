@@ -1,5 +1,68 @@
 [
   {
+    "id": 17,
+    "question": "How do you test and validate that an Agentforce Topic's instructions and action definitions will trigger the correct execution path for ambiguous user utterances?",
+    "answer": "Use the interactive Agentforce Test Panel in Agentforce Builder to execute a library of test utterances representing edge cases and synonyms. Review the 'Thought Process' and reasoning trace to see which scoring weights Atlas applied to topics and actions, then iteratively refine the topic descriptions and action instructions based on miss-classifications.",
+    "category": "Testing & Debugging",
+    "difficulty": "Intermediate",
+    "topic": "Topics, Actions, and Instructions Design Patterns",
+    "date": "2026-12-24"
+  },
+  {
+    "id": 16,
+    "question": "How do you design action inputs and parameter mapping to ensure the Atlas Reasoning Engine extracts complex JSON or deeply nested objects accurately from unstructured user dialogue?",
+    "answer": "Break down complex objects into flat, primitive input variables (`String`, `Integer`, `Boolean`) on your `@InvocableMethod` or Flow, and use descriptive labels and sample values in the metadata. If complex structures are unavoidable, use Prompt Builder templates to pre-process the raw text into structured JSON before passing it to the action.",
+    "category": "Apex Actions",
+    "difficulty": "Advanced",
+    "topic": "Topics, Actions, and Instructions Design Patterns",
+    "date": "2026-12-24"
+  },
+  {
+    "id": 15,
+    "question": "What is the recommended design pattern for reusing a common utility action (like 'Search Knowledge Base') across multiple disparate Agentforce Topics?",
+    "answer": "Instead of duplicating the action inside every topic, define it as a shared action associated with a foundational or global topic, or explicitly reference it in the scoped topic configurations where needed. Ensure the action's description clearly states its exact domain scope so the Atlas engine correctly routes queries to it from any parent context.",
+    "category": "Topics & Actions",
+    "difficulty": "Beginner",
+    "topic": "Topics, Actions, and Instructions Design Patterns",
+    "date": "2026-12-24"
+  },
+  {
+    "id": 14,
+    "question": "When designing an Agentforce action, how do you handle multi-step user interactions where the agent needs intermediate clarification before invoking the backend service?",
+    "answer": "Design your Invocable Flow or Apex action to return a structured output indicating missing mandatory parameters, and configure the Action's instruction set to prompt the user for those specific missing details. The Atlas engine evaluates the output, recognizes the incomplete state, and generates a conversational follow-up question instead of prematurely executing the backend call.",
+    "category": "Flow Actions",
+    "difficulty": "Intermediate",
+    "topic": "Topics, Actions, and Instructions Design Patterns",
+    "date": "2026-12-24"
+  },
+  {
+    "id": 13,
+    "question": "How can you implement deterministic guardrails within a flexible Agentforce topic to prevent the agent from performing unauthorized data modifications?",
+    "answer": "Combine descriptive parameter constraints in your Apex Actions with strict negative instructions in the Topic definition (e.g., 'Never modify customer profile fields directly; always route through the approval Flow'). Additionally, rely on the Einstein Trust Layer and underlying Salesforce sharing rules enforced by the executing user context to hard-block unauthorized DML operations.",
+    "category": "Guardrails & Trust",
+    "difficulty": "Advanced",
+    "topic": "Topics, Actions, and Instructions Design Patterns",
+    "date": "2026-12-24"
+  },
+  {
+    "id": 12,
+    "question": "What is the primary architectural difference between configuring a Global Topic versus a Scoped Topic in Agentforce, and when should you use each?",
+    "answer": "Global Topics are always loaded into the Atlas context window and handle cross-cutting intents like greetings or general help. Scoped Topics are lazily loaded based on user intent matching, reducing context pollution. Use Scoped Topics for domain-specific business functions (e.g., 'Order Management' or 'Billing') to keep the action catalog manageable and improve routing accuracy.",
+    "category": "Architecture",
+    "difficulty": "Beginner",
+    "topic": "Topics, Actions, and Instructions Design Patterns",
+    "date": "2026-12-24"
+  },
+  {
+    "id": 11,
+    "question": "How do you structure natural language instructions within an Agentforce Topic to reliably guide the Atlas Reasoning Engine without causing conflicting behaviors?",
+    "answer": "Instructions should be written in clear, imperative sentences using scoped sections like 'Behavior Rules', 'Constraints', and 'Examples'. Avoid broad generalizations and instead use conditional logic (e.g., 'If the user requests a refund exceeding $100, invoke the Escalation Action rather than the Instant Refund Action'). Keep the total token footprint concise to prevent instruction dilution during dynamic prompt assembly.",
+    "category": "Topics & Actions",
+    "difficulty": "Intermediate",
+    "topic": "Topics, Actions, and Instructions Design Patterns",
+    "date": "2026-12-24"
+  },
+  {
     "id": 10,
     "question": "How do you prevent an Agentforce agent from retrying a failed action with fabricated inputs or hallucinating a success confirmation?",
     "answer": "Return structured outputs from every Flow or Apex action (`isSuccess` boolean, `errorCode`, and `errorMessage`). Add explicit topic instructions stating that when `isSuccess` is `false`, the agent must report the exact error and must not retry with invented values or claim completion. Pair this with pre/post-invocation validation in Flow or Apex to verify persisted record state.",

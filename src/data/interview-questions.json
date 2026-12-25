@@ -1,5 +1,68 @@
 [
   {
+    "id": 24,
+    "question": "How do you enforce user-context permissions (CRUD/FLS) when an Apex Invocable Method performs DML operations on behalf of an Agentforce agent?",
+    "answer": "By default, Apex runs in system mode unless declared with `with sharing`. To enforce user-level object and field permissions, you should explicitly invoke `SObjectType.MyObject.isCreateable()` checks or use Security enforcement methods like `Security.stripInaccessible()` before executing DML operations, ensuring the agent cannot bypass the executing user's profile limits.",
+    "category": "Apex Actions",
+    "difficulty": "Advanced",
+    "topic": "Apex Invocable Methods and Custom Actions",
+    "date": "2026-12-25"
+  },
+  {
+    "id": 23,
+    "question": "How do you pass complex, nested data structures or polymorphic objects from an Agentforce dialogue into an Apex Invocable Method?",
+    "answer": "Because LLMs naturally output flat key-value pairs or JSON strings, you should define your request wrapper with primitive types or use `List<String>` to accept serialized JSON payloads. Inside the Apex method, use `JSON.deserialize()` to map the string into strongly-typed sObjects or custom Apex classes, applying validation logic before execution.",
+    "category": "Apex Actions",
+    "difficulty": "Advanced",
+    "topic": "Apex Invocable Methods and Custom Actions",
+    "date": "2026-12-25"
+  },
+  {
+    "id": 22,
+    "question": "How do you implement graceful error handling and communicate failure reasons back to the Agentforce Atlas Reasoning Engine?",
+    "answer": "Instead of letting unhandled exceptions crash the transaction, catch exceptions inside your Invocable Method and populate a dedicated `isSuccess` (Boolean) and `errorMessage` (String) field in your output response wrapper. The Atlas Reasoning Engine can then read the error message and formulate a polite, conversational recovery response to the end user.",
+    "category": "Apex Actions",
+    "difficulty": "Intermediate",
+    "topic": "Apex Invocable Methods and Custom Actions",
+    "date": "2026-12-25"
+  },
+  {
+    "id": 21,
+    "question": "How do you handle bulkification when designing an Invocable Method intended to be triggered by Agentforce?",
+    "answer": "Even though conversational agents typically process one user turn at a time, Agentforce actions can occasionally receive batched requests or multiple parameters simultaneously. Your Invocable Method must iterate over the incoming `List<Request>` and return a corresponding `List<Result>` in the exact same order to prevent index misalignment during execution.",
+    "category": "Apex Actions",
+    "difficulty": "Intermediate",
+    "topic": "Apex Invocable Methods and Custom Actions",
+    "date": "2026-12-25"
+  },
+  {
+    "id": 20,
+    "question": "Why are detailed `description` attributes on `@InvocableMethod` and `@InvocableVariable` annotations critical in Agentforce?",
+    "answer": "The Atlas Reasoning Engine relies entirely on metadata descriptions to determine if an action matches the user's intent and what parameters need to be extracted from dialogue. Without precise, contextual descriptions, the agent may fail to select the action or supply incorrect argument values extracted from unstructured user input.",
+    "category": "Apex Actions",
+    "difficulty": "Intermediate",
+    "topic": "Apex Invocable Methods and Custom Actions",
+    "date": "2026-12-25"
+  },
+  {
+    "id": 19,
+    "question": "When should you choose an Apex `@InvocableMethod` over a Salesforce Flow for an Agentforce action?",
+    "answer": "Use Apex when your action requires complex data manipulations, bulkified external callouts, custom exception handling, or advanced algorithmic processing that would be overly cumbersome to build in a Flow. Flows are preferred for declarative logic and multi-step UI-driven navigation, while Apex handles heavy lifting and precise API payload assembly.",
+    "category": "Apex Actions",
+    "difficulty": "Beginner",
+    "topic": "Apex Invocable Methods and Custom Actions",
+    "date": "2026-12-25"
+  },
+  {
+    "id": 18,
+    "question": "How do you expose an Apex method as a custom action for Agentforce, and what are the primary building blocks?",
+    "answer": "You expose an Apex method by annotating it with `@InvocableMethod`, providing a clear `label` and `description` to guide the Atlas Reasoning Engine. The method must accept a list of request wrappers decorated with `@InvocableVariable` and return a corresponding list of response wrappers. These descriptions act as natural language documentation for the agent to understand when and how to invoke the code.",
+    "category": "Apex Actions",
+    "difficulty": "Beginner",
+    "topic": "Apex Invocable Methods and Custom Actions",
+    "date": "2026-12-25"
+  },
+  {
     "id": 17,
     "question": "How do you test and validate that an Agentforce Topic's instructions and action definitions will trigger the correct execution path for ambiguous user utterances?",
     "answer": "Use the interactive Agentforce Test Panel in Agentforce Builder to execute a library of test utterances representing edge cases and synonyms. Review the 'Thought Process' and reasoning trace to see which scoring weights Atlas applied to topics and actions, then iteratively refine the topic descriptions and action instructions based on miss-classifications.",

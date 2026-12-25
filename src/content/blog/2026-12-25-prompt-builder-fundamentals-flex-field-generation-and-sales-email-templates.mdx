@@ -1,0 +1,170 @@
+---
+title: "Prompt Builder Fundamentals: Flex, Field Generation, and Sales Email Templates"
+description: "Daily Agentforce guide covering Prompt Builder Fundamentals: Flex, Field Generation, and Sales Email Templates."
+author: "Agentforce Hub Expert"
+pubDate: 2026-12-25
+tags: ["agentforce", "salesforce", "daily-blog"]
+category: "Daily Blog"
+difficulty: "Intermediate"
+featured: false
+---
+
+## Introduction
+
+Salesforce developers are increasingly tasked with moving beyond traditional automation and embedding Generative AI directly into business workflows. Prompt Builder in Agentforce Hub (`agentforce.mysalesforce.in`) bridges the gap between Large Language Models (LLMs) and core Salesforce data, allowing you to ground prompts securely using Merge Fields, Apex, and Flows without writing custom LLM orchestration code.
+
+Understanding how to construct, test, and deploy **Flex**, **Field Generation**, and **Sales Email** templates is essential for delivering context-aware, secure AI features to end users.
+
+---
+
+## 1. Prompt Template Types: Architecture & Data Flow
+
+Before writing templates, you need to choose the right template type for your use case. 
+
+```mermaid
+flowchart TD
+    subgraph Salesforce Data
+        A["Standard / Custom Objects"]
+        B["Apex Invocable Methods"]
+        C["Flow Variables"]
+    end
+
+    subgraph Prompt Builder
+        D["Flex Prompt Template"]
+        E["Field Generation Template"]
+        F["Sales Email Template"]
+    end
+
+    subgraph LLM & Einstein Trust Layer
+        G["Zero Retention / Masking"]
+        H["LLM Response"]
+    end
+
+    A --> D
+    B --> D
+    C --> E
+    A --> F
+    
+    D --> G
+    E --> G
+    F --> G
+    
+    G --> H
+```
+
+### Flex Templates
+Flex templates are the most versatile. They allow you to pull data from multiple related objects, call Apex classes for complex data aggregation, and structure an open-ended prompt. Use Flex templates when you need to generate comprehensive summaries, case analysis reports, or multi-object insights.
+
+### Field Generation Templates
+Field generation templates are bound directly to a specific field on a Salesforce object (e.g., a custom `Summary__c` text area). They execute contextually within the Lightning Record Page, allowing users to generate content on-the-fly with a single click inside the UI.
+
+### Sales Email Templates
+Sales Email templates are purpose-built for Sales Cloud users. They leverage CRM context—such as Lead, Contact, and Opportunity data, alongside past activity history—to generate personalized, compliance-checked outreach emails.
+
+---
+
+## 2. Step-by-Step: Building a Grounded Flex Template
+
+Let's build a Flex template that analyzes an Account and its recent Cases to generate an account health summary.
+
+```mermaid
+sequenceDiagram
+    participant Dev as "Developer / Admin"
+    participant PB as "Prompt Builder"
+    participant ET as "Einstein Trust Layer"
+    participant LLM as "External LLM"
+
+    Dev->>PB: Configure Resource (Account & Cases)
+    Dev->>PB: Write Prompt with Merge Fields
+    PB->>ET: Execute Template with Record Context
+    Note over ET: Mask PII & Apply Toxicity Checks
+    ET->>LLM: Send Grounded Prompt
+    LLM->>ET: Return Generated Text
+    Note over ET: Run Grounding & Safety Checks
+    ET->>PB: Return Final Response
+```
+
+### Step 1: Define Resources
+In Prompt Builder (`Setup > Prompt Builder`), create a new **Flex** template. Assign the primary resource as the `Account` object. To fetch related cases, use an Invocable Apex resource.
+
+### Step 2: Write the Invocable Apex Provider
+Create an Apex class that fetches related records to feed into the prompt context:
+
+```apex
+public class AccountContextCollector {
+    
+    public class Request {
+        @InvocableVariable(required=true)
+        public Id accountId;
+    }
+    
+    public class Response {
+        @InvocableVariable
+        public String caseSummary;
+    }
+
+    @InvocableMethod(label='Get Recent Case Summary for Prompt')
+    public static List<Response> getCaseSummary(List<Request> requests) {
+        Id accId = requests[0].accountId;
+        List<Case> cases = [
+            SELECT Subject, Status, CreatedDate 
+            FROM Case 
+            WHERE AccountId = :accId 
+            ORDER BY CreatedDate DESC 
+            LIMIT 5
+        ];
+        
+        String summary = '';
+        for (Case c : cases) {
+            summary += '- [' + c.Status + '] ' + c.Subject + ' (' + c.CreatedDate.format() + ')\n';
+        }
+        
+        Response res = new Response();
+        res.caseSummary = summary;
+        List<Response> output = new List<Response>();
+        output.add(res);
+        return output;
+    }
+}
+```
+
+### Step 3: Construct the Prompt Body
+In the Prompt Builder workspace, draft your prompt using the rich resource picker to insert merge fields:
+
+```text
+You are an expert Customer Success AI assistant. Analyze the following account and its recent support cases to provide a concise account health risk assessment.
+
+Account Name: {!$Input:Account.Name}
+Industry: {!$Input:Account.Industry}
+Annual Revenue: {!$Input:Account.AnnualRevenue}
+
+Recent Support Cases:
+{!$Apex:AccountContextCollector.caseSummary}
+
+Instructions:
+1. Assess whether this account is at risk of churn based on their recent support cases.
+2. Provide two actionable recommendations for the account manager.
+3. Keep the output under 150 words.
+```
+
+---
+
+## 3. Implementing Field Generation and Sales Emails
+
+### Field Generation Best Practices
+* **Keep Scope Narrow:** Field generation templates should focus on a single objective (e.g., generating a product description or a brief bio).
+* **Enforce Length Constraints:** Because the output maps directly to standard or custom field data types, explicitly state character or word limits in your prompt instructions (e.g., *"Maximum 255 characters"*).
+
+### Sales Email Personalization
+When configuring Sales Email templates:
+* Leverage **Recipient** (`WhoId`) and **Related To** (`WhatId`) merge fields to dynamically pull contact names and opportunity amounts.
+* Use tone modifiers (e.g., Professional, Casual, Direct) to allow sales reps to adapt the email style without rewriting the core prompt template.
+
+---
+
+## Key Takeaways
+
+* **Trust Layer Integration:** All Prompt Builder templates automatically route through the Einstein Trust Layer, handling data masking, toxicity scoring, and zero-data retention out of the box.
+* **Flex for Complexity:** Use Flex templates alongside Invocable Apex when your prompt requires multi-object aggregation or complex data shaping.
+* **Context is King:** Ground your prompts using strict merge fields (`{!$Input:...}`) to minimize hallucinations and ensure responses are tied directly to Salesforce CRM data.
+* **Reuse via Flows:** Prompt templates can be invoked directly from Apex and Flow, enabling you to automate generative AI execution in background batch jobs or headless transactions.

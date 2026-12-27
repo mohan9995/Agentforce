@@ -1,0 +1,112 @@
+---
+title: "Grounding Agents with Data Cloud Retrievers and RAG"
+description: "Daily Agentforce guide covering Grounding Agents with Data Cloud Retrievers and RAG."
+author: "Agentforce Hub Expert"
+pubDate: 2026-12-27
+tags: ["agentforce", "salesforce", "daily-blog"]
+category: "Daily Blog"
+difficulty: "Intermediate"
+featured: false
+---
+
+As a Salesforce developer, building autonomous agents that can chat is easy. Building agents that actually understand your business data without hallucinating is the real challenge. Without proper grounding, your Agentforce agents rely solely on their base LLM weights—leading to generic answers, outdated information, and broken trust.
+
+By connecting Agentforce Hub (`agentforce.mysalesforce.in`) with Data Cloud and Retrieval-Augmented Generation (RAG), you can inject real-time enterprise context into every agent turn. This guide covers how to ground your agents using Data Cloud Retrievers.
+
+---
+
+## The RAG Architecture in Agentforce
+
+When a user interacts with an Agentforce agent, the request doesn't go straight to the LLM. Instead, the orchestrator queries Data Cloud to fetch relevant enterprise snippets, combines them with the prompt, and sends the enriched payload to the model.
+
+```mermaid
+flowchart TD
+    A["User Input"] --> B["Agentforce Orchestrator"]
+    B --> C["Data Cloud Retriever"]
+    C -->|Vector Search| D["Unstructured Data / Vector Index"]
+    C -->|SQL / Metadata| E["Structured Data / DMOs"]
+    D --> F["Relevant Context Chunks"]
+    E --> F
+    F --> G["LLM Prompt Construction"]
+    G --> H["Grounded LLM Response"]
+```
+
+---
+
+## Step 1: Ingest and Vectorize Data in Data Cloud
+
+Before your agent can retrieve data, Data Cloud must ingest, chunk, and vectorize it. 
+
+1. **Ingest Data:** Set up a Data Stream in Data Cloud (e.g., Knowledge Articles, Product Manuals, or S3 bucket logs).
+2. **Data Model Mapping:** Map your ingested data to Data Model Objects (DMOs) such as `Knowledge Article` or custom objects.
+3. **Vector Database Setup:** Enable vector indexing on your text fields. Data Cloud automatically handles chunking and embedding generation behind the scenes.
+
+---
+
+## Step 2: Configure the Data Cloud Retriever
+
+A Retriever acts as the bridge between Agentforce and your Data Cloud vector index. 
+
+1. Navigate to **Setup** > **Agentforce** > **Data Cloud Retrievers** in your Salesforce org.
+2. Click **New Retriever**.
+3. Select your indexed Data Model Object.
+4. Define the search configuration:
+   - **Search Type:** Hybrid Search (combines semantic vector search with keyword search for maximum accuracy).
+   - **Top K:** Set the number of retrieved chunks (typically `3` to `5` to stay within token limits).
+   - **Threshold:** Set a minimum relevance score (e.g., `0.75`) to filter out noise.
+
+---
+
+## Step 3: Bind the Retriever to Your Agent Topic
+
+Once your retriever is active, attach it to a specific Agent Topic within the Agentforce Builder. This ensures the agent only queries the retriever when the user's intent matches that topic.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor User
+    participant Agent as Agentforce Agent
+    participant Topic as Agent Topic
+    participant Retriever as Data Cloud Retriever
+    participant LLM as Foundation Model
+
+    User->>Agent: "What is the warranty policy for Model X?"
+    Agent->>Topic: Match intent (Returns & Warranties)
+    Topic->>Retriever: Query with user utterance
+    Retriever-- >>Topic: Return top 3 chunked passages
+    Topic->>LLM: Prompt + Retrieved Context + User Query
+    LLM-- >>Agent: Grounded response with citations
+    Agent-- >>User: Final Answer
+```
+
+---
+
+## Step 4: Testing and Validating Grounding
+
+Always test your retriever using the **Evaluation** panel in Agentforce Builder. 
+
+If your agent is still hallucinating or pulling irrelevant data, you can refine the retrieval query using a custom Apex Invocable Action if you need pre-processing logic before hitting the retriever. Here is a quick pattern for wrapping retriever logic if required for complex custom flows:
+
+```apex
+public class RetrieverController {
+    @InvocableMethod(label='Execute Custom Retriever' description='Queries Data Cloud for custom context')
+    public static List<String> getContext(List<String> searchQueries) {
+        List<String> results = new List<String>();
+        for(String query : searchQueries) {
+            // Call ConnectApi or custom Data Cloud query bindings here
+            // ConnectApi.CdpQuery.query(sql);
+            results.add('Retrieved context placeholder for: ' + query);
+        }
+        return results;
+    }
+}
+```
+
+---
+
+## Key Takeaways
+
+- **Eliminate Hallucinations:** RAG anchors your Agentforce agents to absolute truths stored within Data Cloud.
+- **Hybrid Search Wins:** Combine semantic vector search and keyword matching inside your retriever configuration for the best retrieval accuracy.
+- **Scoped by Topic:** Only attach retrievers to relevant Agent Topics to save tokens and improve response latency.
+- **Monitor and Tune:** Regularly review agent transcripts in `agentforce.mysalesforce.in` to adjust similarity thresholds and top-K chunk limits.

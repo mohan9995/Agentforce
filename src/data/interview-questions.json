@@ -1,5 +1,77 @@
 [
   {
+    "id": 32,
+    "question": "How do you troubleshoot parameter mapping discrepancies where the Agentforce Atlas Engine fails to populate a complex input variable on an Autolaunched Flow?",
+    "answer": "You should inspect the Event Monitoring logs, Flow Interview logs, and the Agentforce Builder Inspector panel to view the exact JSON payload sent by the reasoning engine. Ensuring every flow input variable has a descriptive, highly specific metadata description typically resolves extraction ambiguities.",
+    "category": "Testing & Debugging",
+    "difficulty": "Advanced",
+    "topic": "Autolaunched Flows and Agentforce Action Orchestration",
+    "date": "2026-12-27"
+  },
+  {
+    "id": 31,
+    "question": "How do user context and sharing rules apply when an Agentforce agent triggers an Autolaunched Flow versus running under system context?",
+    "answer": "By default, Autolaunched Flows invoked by Agentforce execute in system context with or without sharing, depending on the flow configuration. To enforce user-level permissions and sharing rules securely, you must configure the flow to 'System Context with Sharing—Enforces User Permissions' or route the logic through user-context Apex invocables.",
+    "category": "Security & Trust",
+    "difficulty": "Advanced",
+    "topic": "Autolaunched Flows and Agentforce Action Orchestration",
+    "date": "2026-12-27"
+  },
+  {
+    "id": 30,
+    "question": "When configuring Autolaunched Flow actions in Agentforce, how do you handle scenarios where the flow requires multiple inputs that the user did not provide in a single utterance?",
+    "answer": "The Atlas Reasoning Engine automatically evaluates required flow inputs against the current conversation context. If mandatory parameters are missing, the agent initiates a multi-turn dialogue, prompting the user specifically for the missing input variables before executing the flow.",
+    "category": "Flow Actions",
+    "difficulty": "Advanced",
+    "topic": "Autolaunched Flows and Agentforce Action Orchestration",
+    "date": "2026-12-27"
+  },
+  {
+    "id": 29,
+    "question": "What mechanism should you use inside an Autolaunched Flow to gracefully handle exceptions, such as a failed DML operation or missing external API data, before returning control to Agentforce?",
+    "answer": "You should incorporate standard Flow Fault Paths connecting DML or HTTP callout elements to assignment or custom notification logic. By catching faults, you can populate a designated error output variable so the agent can explain the issue conversationally rather than throwing a raw system exception.",
+    "category": "Flow Actions",
+    "difficulty": "Intermediate",
+    "topic": "Autolaunched Flows and Agentforce Action Orchestration",
+    "date": "2026-12-27"
+  },
+  {
+    "id": 28,
+    "question": "How do you handle output parameters from an Autolaunched Flow so that the Agentforce agent can present the results back to the user?",
+    "answer": "You define variables in your Autolaunched Flow marked as `Available for output` and assign values to them during execution, such as record details or confirmation numbers. The Agentforce engine automatically captures these output variables and uses them to formulate a natural language response for the user.",
+    "category": "Flow Actions",
+    "difficulty": "Intermediate",
+    "topic": "Autolaunched Flows and Agentforce Action Orchestration",
+    "date": "2026-12-27"
+  },
+  {
+    "id": 27,
+    "question": "How does the Agentforce Atlas Reasoning Engine pass runtime parameters from a user dialogue into an Autolaunched Flow's input variables?",
+    "answer": "The reasoning engine analyzes the conversation context, extracts required entities, and matches them to input variables marked as `Available for input` in the Autolaunched Flow. Parameter names and their corresponding descriptions guide the engine on what data type and value to inject.",
+    "category": "Flow Actions",
+    "difficulty": "Intermediate",
+    "topic": "Autolaunched Flows and Agentforce Action Orchestration",
+    "date": "2026-12-27"
+  },
+  {
+    "id": 26,
+    "question": "What is the significance of the flow label and flow description when configuring an Autolaunched Flow as an Agentforce action?",
+    "answer": "The Atlas Reasoning Engine reads the flow's label and description to determine semantic relevance when a user makes a request. Clear, natural-language descriptions are critical because the LLM uses them to decide whether the flow matches the user's intent.",
+    "category": "Flow Actions",
+    "difficulty": "Beginner",
+    "topic": "Autolaunched Flows and Agentforce Action Orchestration",
+    "date": "2026-12-27"
+  },
+  {
+    "id": 25,
+    "question": "How do you expose an Autolaunched Flow as an executable action inside the Agentforce Hub interface at agentforce.mysalesforce.in?",
+    "answer": "To expose an Autolaunched Flow, you must ensure the flow is marked as available for Apex and Flow actions. Once saved and activated, navigate to Agentforce Builder within your org, create a new Action, select 'Flow' as the reference type, and map your active Autolaunched Flow.",
+    "category": "Flow Actions",
+    "difficulty": "Beginner",
+    "topic": "Autolaunched Flows and Agentforce Action Orchestration",
+    "date": "2026-12-27"
+  },
+  {
     "id": 24,
     "question": "How do you enforce user-context permissions (CRUD/FLS) when an Apex Invocable Method performs DML operations on behalf of an Agentforce agent?",
     "answer": "By default, Apex runs in system mode unless declared with `with sharing`. To enforce user-level object and field permissions, you should explicitly invoke `SObjectType.MyObject.isCreateable()` checks or use Security enforcement methods like `Security.stripInaccessible()` before executing DML operations, ensuring the agent cannot bypass the executing user's profile limits.",

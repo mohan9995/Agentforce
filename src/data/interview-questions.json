@@ -1,5 +1,59 @@
 [
   {
+    "id": 38,
+    "question": "How do you optimize token consumption and manage context window limits when building complex Flex Prompt Templates that aggregate data from multiple objects and Data Cloud?",
+    "answer": "You optimize token usage by leveraging selective SOQL queries and limiting retrieved records to the most recent or relevant entries before injecting them into the template's resource block. Inside Prompt Builder, use concise formatting structures (like bulleted lists or key-value pairs) rather than verbose paragraphs to represent related data. Additionally, strip out redundant field values and utilize the Einstein Trust Layer's token monitoring tools to audit payload sizes before deployment.",
+    "category": "Prompt Builder",
+    "difficulty": "Advanced",
+    "topic": "Prompt Builder: Flex, Field Generation, and Sales Email Templates",
+    "date": "2026-12-28"
+  },
+  {
+    "id": 37,
+    "question": "What strategies can you use within Prompt Builder to enforce strict JSON schema output in a Flex Prompt Template for downstream consumption by an Agentforce action?",
+    "answer": "You enforce strict JSON output by explicitly defining the required JSON schema, keys, and data types directly within the prompt instructions, combined with a directive instructing the LLM to output raw JSON without markdown code blocks. In Prompt Builder, you should test the template thoroughly using test records across edge cases to verify that the model does not include conversational filler text. For robust production systems, wrap the template invocation in an Apex method that parses the string into an SObject or custom wrapper, catching any parsing exceptions gracefully.",
+    "category": "Prompt Builder",
+    "difficulty": "Advanced",
+    "topic": "Prompt Builder: Flex, Field Generation, and Sales Email Templates",
+    "date": "2026-12-28"
+  },
+  {
+    "id": 36,
+    "question": "How can you pass dynamic, multi-turn conversation context from an Agentforce agent session into a Flex Prompt Template?",
+    "answer": "To pass conversation context, you invoke the Flex Prompt Template from an Agentforce action (such as an Apex Invocable Method or Autolaunched Flow) and pass the dialogue variables as input parameters into the template's merge fields. Within the Prompt Builder workspace, you define these input variables explicitly so the LLM evaluates the user's immediate intent alongside historical session data. This allows the generated output—such as a tailored response or draft email—to accurately reflect the ongoing dialogue state.",
+    "category": "Prompt Builder",
+    "difficulty": "Intermediate",
+    "topic": "Prompt Builder: Flex, Field Generation, and Sales Email Templates",
+    "date": "2026-12-28"
+  },
+  {
+    "id": 35,
+    "question": "How do you configure a Sales Email Prompt Template to leverage dynamic merge fields and related Data Cloud grounding?",
+    "answer": "You configure a Sales Email template by selecting the Sales Email resource type, which natively exposes recipient, sender, and related object merge fields like `Account` and `Contact`. To enhance personalization, you can incorporate Apex or Flow grounding resources to pull historical engagement data or Data Cloud profile insights into the prompt context. Additionally, you utilize the Einstein Trust Layer masking settings to ensure PII is appropriately protected before the prompt payload is sent to the LLM.",
+    "category": "Prompt Builder",
+    "difficulty": "Intermediate",
+    "topic": "Prompt Builder: Flex, Field Generation, and Sales Email Templates",
+    "date": "2026-12-28"
+  },
+  {
+    "id": 34,
+    "question": "How do Field Generation prompt templates differ from standard prompt templates, and where can they be deployed?",
+    "answer": "Field Generation prompt templates are scoped to a specific target field on a Salesforce object and are designed to populate that single field dynamically within Lightning Record Pages or via Flow. Unlike standard templates that generate broad text blocks, field generation templates are optimized for inline user assistance, such as summarizing case notes or generating a concise description directly inside a standard UI layout. They enforce output constraints matching the target field's data type and length limitations.",
+    "category": "Prompt Builder",
+    "difficulty": "Beginner",
+    "topic": "Prompt Builder: Flex, Field Generation, and Sales Email Templates",
+    "date": "2026-12-28"
+  },
+  {
+    "id": 33,
+    "question": "What is the architectural difference between Flex Prompt Templates and standard Prompt Templates in Salesforce Prompt Builder?",
+    "answer": "Flex Prompt Templates provide an open canvas designed for complex use cases like multi-object generation, JSON outputs, or advanced data orchestration, whereas standard templates are strictly tied to a primary object and its related fields. Flex templates allow developers to fetch arbitrary data via related lists or Data Cloud queries using Apex or Flow resources. They give you full control over the structural output format, making them ideal for integration with Agentforce actions and custom APIs.",
+    "category": "Prompt Builder",
+    "difficulty": "Beginner",
+    "topic": "Prompt Builder: Flex, Field Generation, and Sales Email Templates",
+    "date": "2026-12-28"
+  },
+  {
     "id": 32,
     "question": "How do you troubleshoot parameter mapping discrepancies where the Agentforce Atlas Engine fails to populate a complex input variable on an Autolaunched Flow?",
     "answer": "You should inspect the Event Monitoring logs, Flow Interview logs, and the Agentforce Builder Inspector panel to view the exact JSON payload sent by the reasoning engine. Ensuring every flow input variable has a descriptive, highly specific metadata description typically resolves extraction ambiguities.",

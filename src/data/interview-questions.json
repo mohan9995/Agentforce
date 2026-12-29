@@ -1,5 +1,50 @@
 [
   {
+    "id": 43,
+    "question": "What steps are required to map a Data Cloud unstructured data source so it can be utilized for RAG grounding in agentforce.mysalesforce.in?",
+    "answer": "First, ingest your unstructured data into Data Cloud and map it to relevant Data Model Objects (DMOs). Next, build a Search Index on the DMO specifying the fields to vectorize. Finally, create a Data Cloud Retriever configuration in Setup and attach it to your Agentforce agent's knowledge or grounding sources.",
+    "category": "Data Cloud & RAG",
+    "difficulty": "Intermediate",
+    "topic": "Data Cloud Retrievers, Search Indexes, and RAG Grounding",
+    "date": "2026-12-29"
+  },
+  {
+    "id": 42,
+    "question": "How does the Agentforce grounding mechanism handle noise reduction when a Data Cloud Retriever returns marginally relevant search index results?",
+    "answer": "Agentforce utilizes internal relevance scoring thresholds and reranking algorithms on the retrieved chunks from Data Cloud. Chunks falling below a specific confidence score are discarded before the prompt is constructed, ensuring that irrelevant or noisy data does not pollute the LLM's context window and cause hallucinations.",
+    "category": "Data Cloud & RAG",
+    "difficulty": "Advanced",
+    "topic": "Data Cloud Retrievers, Search Indexes, and RAG Grounding",
+    "date": "2026-12-29"
+  },
+  {
+    "id": 41,
+    "question": "How do you configure a custom Data Cloud Retriever object in Agentforce to optimize retrieval accuracy for specialized enterprise terminology?",
+    "answer": "You configure a custom Retriever by linking it to a specific Data Cloud Data Model Object (DMO) that has an active vector index. You must fine-tune the chunking strategy, configure relevant metadata filters, and define the top-K parameter to control how many context chunks are surfaced to the RAG grounding pipeline.",
+    "category": "Data Cloud & RAG",
+    "difficulty": "Advanced",
+    "topic": "Data Cloud Retrievers, Search Indexes, and RAG Grounding",
+    "date": "2026-12-29"
+  },
+  {
+    "id": 40,
+    "question": "What is the specific role of Data Cloud Retrievers when bridging Data Cloud data stores with the Agentforce Atlas Reasoning Engine?",
+    "answer": "Data Cloud Retrievers act as the middleware interface that abstracts the underlying vector database and search mechanics. They take natural language inputs from the Atlas Reasoning Engine, execute the hybrid search against configured Data Cloud search indexes, and return ranked, contextually relevant grounding snippets back to the agent.",
+    "category": "Data Cloud & RAG",
+    "difficulty": "Beginner",
+    "topic": "Data Cloud Retrievers, Search Indexes, and RAG Grounding",
+    "date": "2026-12-29"
+  },
+  {
+    "id": 39,
+    "question": "How do Data Cloud Search Indexes function within the Agentforce RAG pipeline to retrieve relevant unstructured data?",
+    "answer": "Data Cloud Search Indexes combine vector embeddings with keyword search (hybrid search) to index unstructured data from data lakes and Salesforce objects. When a user sends a query, the Data Cloud Retriever queries this index to fetch the most semantically relevant chunks, which are then injected into the LLM context for grounding.",
+    "category": "Data Cloud & RAG",
+    "difficulty": "Intermediate",
+    "topic": "Data Cloud Retrievers, Search Indexes, and RAG Grounding",
+    "date": "2026-12-29"
+  },
+  {
     "id": 38,
     "question": "How do you optimize token consumption and manage context window limits when building complex Flex Prompt Templates that aggregate data from multiple objects and Data Cloud?",
     "answer": "You optimize token usage by leveraging selective SOQL queries and limiting retrieved records to the most recent or relevant entries before injecting them into the template's resource block. Inside Prompt Builder, use concise formatting structures (like bulleted lists or key-value pairs) rather than verbose paragraphs to represent related data. Additionally, strip out redundant field values and utilize the Einstein Trust Layer's token monitoring tools to audit payload sizes before deployment.",

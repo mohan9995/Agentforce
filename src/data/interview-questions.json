@@ -1,5 +1,68 @@
 [
   {
+    "id": 50,
+    "question": "How do you architect a multi-layered defense against prompt injection attacks in custom Agentforce actions and prompt templates?",
+    "answer": "A robust defense involves sanitizing incoming user inputs before variable injection, utilizing system-level prompt instructions that delineate user data boundaries, and leveraging the Einstein Trust Layer toxicity and prompt injection detectors. Additionally, ensure that any downstream Apex or Flow actions enforce strict user-context permissions to limit blast radius if an injection bypasses initial text filters.",
+    "category": "Guardrails & Trust",
+    "difficulty": "Advanced",
+    "topic": "Einstein Trust Layer, Guardrails, and Hallucination Prevention",
+    "date": "2026-12-30"
+  },
+  {
+    "id": 49,
+    "question": "How do you audit and verify the effectiveness of Einstein Trust Layer masking and toxicity evaluations for historical Agentforce chat transcripts?",
+    "answer": "You can audit Trust Layer operations by reviewing the Einstein generative AI audit data logs and Feedback Data Services available in Salesforce. These logs capture telemetry on masked prompts, toxic content detection triggers, and LLM response evaluations, allowing administrators to fine-tune guardrails based on real session metrics.",
+    "category": "Guardrails & Trust",
+    "difficulty": "Advanced",
+    "topic": "Einstein Trust Layer, Guardrails, and Hallucination Prevention",
+    "date": "2026-12-30"
+  },
+  {
+    "id": 48,
+    "question": "How can you implement deterministic fallback guardrails within Agentforce topics when the LLM encounters ambiguous or out-of-bounds user queries?",
+    "answer": "You can implement deterministic guardrails by writing explicit scope instructions within the Topic description and utilizing fallback actions. If the user prompt falls outside the defined scope or confidence scores drop below a threshold, the Atlas Reasoning Engine triggers a predefined escalation path or standard deflection message rather than allowing the LLM to guess.",
+    "category": "Guardrails & Trust",
+    "difficulty": "Intermediate",
+    "topic": "Einstein Trust Layer, Guardrails, and Hallucination Prevention",
+    "date": "2026-12-30"
+  },
+  {
+    "id": 47,
+    "question": "What mechanisms does Agentforce use in conjunction with Data Cloud grounding to minimize LLM hallucinations?",
+    "answer": "Agentforce combines Data Cloud retrievers with strict prompt grounding techniques to ensure responses are derived exclusively from verified enterprise data. By embedding retrieved vector search results directly into the prompt context with strict boundary instructions, the LLM is constrained to reference factual source documents rather than generating assumptions.",
+    "category": "Guardrails & Trust",
+    "difficulty": "Intermediate",
+    "topic": "Einstein Trust Layer, Guardrails, and Hallucination Prevention",
+    "date": "2026-12-30"
+  },
+  {
+    "id": 46,
+    "question": "How does the Einstein Trust Layer handle data masking for custom fields and unique enterprise PII patterns within Agentforce?",
+    "answer": "The Trust Layer uses deterministic and pattern-matching algorithms to identify standard PII like email addresses, phone numbers, and names. For custom PII patterns, administrators can define custom regex-based data masking rules in the Einstein Trust Layer settings. This ensures proprietary enterprise identifiers are scrubbed before payload transmission to any LLM.",
+    "category": "Guardrails & Trust",
+    "difficulty": "Intermediate",
+    "topic": "Einstein Trust Layer, Guardrails, and Hallucination Prevention",
+    "date": "2026-12-30"
+  },
+  {
+    "id": 45,
+    "question": "How do you configure and enforce toxic language and content safety guardrails for an Agentforce agent deployment?",
+    "answer": "Content safety guardrails are managed primarily through the Einstein Trust Layer configurations and moderation settings in Setup. You can define safety thresholds for toxicity, hate speech, and profanity, which automatically intercept and block inappropriate user inputs or generated responses before they reach the interface at agentforce.mysalesforce.in.",
+    "category": "Guardrails & Trust",
+    "difficulty": "Beginner",
+    "topic": "Einstein Trust Layer, Guardrails, and Hallucination Prevention",
+    "date": "2026-12-30"
+  },
+  {
+    "id": 44,
+    "question": "What is the primary function of the Einstein Trust Layer within agentforce.mysalesforce.in, and how does it protect sensitive enterprise data?",
+    "answer": "The Einstein Trust Layer acts as a secure intermediary between Salesforce and external Large Language Models. It enforces zero data retention policies, masks Personally Identifiable Information (PII) before sending prompts to LLMs, and securely unmasks the data upon return. This ensures compliance and security without compromising the contextual capabilities of your agents.",
+    "category": "Guardrails & Trust",
+    "difficulty": "Beginner",
+    "topic": "Einstein Trust Layer, Guardrails, and Hallucination Prevention",
+    "date": "2026-12-30"
+  },
+  {
     "id": 43,
     "question": "What steps are required to map a Data Cloud unstructured data source so it can be utilized for RAG grounding in agentforce.mysalesforce.in?",
     "answer": "First, ingest your unstructured data into Data Cloud and map it to relevant Data Model Objects (DMOs). Next, build a Search Index on the DMO specifying the fields to vectorize. Finally, create a Data Cloud Retriever configuration in Setup and attach it to your Agentforce agent's knowledge or grounding sources.",

@@ -1,0 +1,133 @@
+---
+title: "Testing and Debugging Agents in Agentforce Builder"
+description: "Daily Agentforce guide covering Testing and Debugging Agents in Agentforce Builder."
+author: "Agentforce Hub Expert"
+pubDate: 2026-12-31
+tags: ["agentforce", "salesforce", "daily-blog"]
+category: "Daily Blog"
+difficulty: "Intermediate"
+featured: false
+---
+
+Salesforce developers moving into autonomous AI face a common challenge: deterministic code gives way to probabilistic agent behavior. When an Agentforce agent goes off-script, loops infinitely, or misinterprets user intent, traditional debug logs alone won't save you. 
+
+Mastering the test-and-debug lifecycle inside Agentforce Builder (`agentforce.mysalesforce.in`) is essential for shipping reliable, production-ready AI agents that safely interact with your CRM data via Apex, Flows, and Prompts.
+
+---
+
+## The Agentforce Execution Lifecycle
+
+Before debugging, you need to understand how the Einstein Trust Layer and Agentforce orchestration engine process a request. 
+
+```mermaid
+flowchart TD
+    A["User Input"] --> B["Einstein Trust Layer Data Masking"]
+    B --> C["Agent LLM Planner"]
+    C --> D{"Action Required?"}
+    D -- "Yes" --> E["Execute Apex / Flow / Prompt"]
+    E --> F["Evaluate Action Output"]
+    F --> C
+    D -- "No" --> G["Generate Final Response"]
+    G --> H["Deliver to User"]
+```
+
+Every user turn triggers a loop of planning, tool selection (Apex/Flows), and execution. If an agent fails, the breakdown typically happens during the **Agent LLM Planner** phase (bad instructions) or the **Action Execution** phase (unhandled runtime exceptions).
+
+---
+
+## Step 1: Real-Time Testing in the Agentforce Preview Panel
+
+The fastest way to test your configuration is using the built-in side panel in Agentforce Builder. Don't just test happy paths; test edge cases immediately.
+
+1. Navigate to **Agentforce Builder** in your org (`agentforce.mysalesforce.in`).
+2. Select your Agent and open the **Preview** panel on the right side.
+3. Use the **Trace** toggle to enable deep visibility into the agent's thought process.
+
+### What to Look For in the Trace Log
+When you run a prompt in the preview panel, expand the execution trace to inspect:
+* **Intent Recognition:** Did the model route the user to the correct Topic and Action?
+* **Slot Filling:** Did the agent correctly extract required parameters (e.g., Account ID, Date) from natural language?
+* **Prompt Construction:** Review the exact system prompt and context sent to the LLM.
+
+---
+
+## Step 2: Debugging Actions (Apex and Flows)
+
+When an agent invokes a backend action (like an Apex Invocable Method) and fails, the error often stems from mismatched data types or null values passed by the LLM.
+
+```mermaid
+sequenceDiagram
+    participant User
+    participant Agent as Agentforce Planner
+    participant Action as Apex / Flow Action
+    participant SF as Salesforce DB
+
+    User->>Agent: "Update my case status to Closed"
+    Agent->>Action: Invoke(CaseNumber="00001024", Status="Closed")
+    Note over Action,SF: Runtime Exception: NullPointerException
+    Action--xAgent: Return Error Payload
+    Agent->>User: "I encountered an issue updating your case."
+```
+
+### Writing Defensive Invocable Apex
+To prevent agent crashes, your Apex actions must be resilient to partial data payloads sent by the LLM. Use `@InvocableMethod` with robust error handling and descriptive output parameters.
+
+```java
+public class CaseUpdateAction {
+    
+    public class Request {
+        @InvocableVariable(required=true label='Case Number')
+        public String caseNumber;
+        
+        @InvocableVariable(label='New Status')
+        public String status;
+    }
+    
+    public class Response {
+        @InvocableVariable(label='Success')
+        public Boolean success;
+        
+        @InvocableVariable(label='Error Message')
+        public String errorMessage;
+    }
+
+    @InvocableMethod(label='Update Case Status via Agent')
+    public static List<Response> updateCase(List<Request> requests) {
+        List<Response> responses = new List<Response>();
+        
+        for (Request req : requests) {
+            Response res = new Response();
+            try {
+                Case c = [SELECT Id FROM Case WHERE CaseNumber = :req.caseNumber LIMIT 1];
+                c.Status = req.status;
+                update c;
+                res.success = true;
+            } catch (Exception e) {
+                res.success = false;
+                // Pass a clean error back to the agent so it can self-correct
+                res.errorMessage = 'Failed to update case: ' + e.getMessage();
+            }
+            responses.add(res);
+        }
+        return responses;
+    }
+}
+```
+
+---
+
+## Step 3: Utilizing Debug Logs and Event Monitoring
+
+For deep troubleshooting beyond the Builder UI, leverage standard Salesforce developer tooling:
+
+1. **Debug Logs:** Set up a Trace Flag for the automated process user associated with Agentforce (often displayed as the Einstein AI user or integration user). Filter by `Workflow` and `Apex Code` to trace the execution of invoked Flows and Apex.
+2. **Event Monitoring:** Query the `EventLogFile` object using Workbench or VS Code to analyze API usage, latency, and execution errors associated with Generative AI features.
+
+---
+
+## Key Takeaways
+
+* **Embrace Non-Determinism:** Treat agent debugging as an iterative tuning process rather than hunting for a single syntax bug.
+* **Inspect the Trace:** Always keep the Trace panel open in Agentforce Builder to verify slot-filling and intent mapping before blaming your backend code.
+* **Build Defensive Actions:** Write Invocable Apex and Flows that gracefully catch exceptions and return meaningful error text so the LLM can recover and self-correct.
+* **Leverage Standard Tools:** Combine the Builder preview UI with Salesforce Debug Logs and Event Monitoring to gain full visibility from prompt to database.

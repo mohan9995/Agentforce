@@ -1,5 +1,68 @@
 [
   {
+    "id": 57,
+    "question": "How can you restrict an Agentforce agent from executing specific high-privilege actions based on the user's assigned Permission Sets?",
+    "answer": "You can secure individual actions by associating them with specific Topics and restricting access to those Topics via Permission Sets or by validating user permissions inside the invoked Apex or Flow action logic before execution. If the user lacks the required permission set, the action can throw a controlled exception, prompting the agent to gracefully inform the user.",
+    "category": "Security & Trust",
+    "difficulty": "Intermediate",
+    "topic": "Security, Permissions, Profiles, and Data Access for Agents",
+    "date": "2026-12-31"
+  },
+  {
+    "id": 56,
+    "question": "When an Autolaunched Flow action is triggered by an Agentforce agent, which user's security profile is enforced during the flow's DML operations by default?",
+    "answer": "By default, flows executed via Agentforce run in the context of the user interacting with the agent, enforcing their sharing rules, CRUD, and FLS. However, if the flow is configured to run with 'System Context with Sharing' or 'System Context without Sharing', the DML operations will elevate privileges accordingly, requiring careful auditing to prevent unauthorized data modifications.",
+    "category": "Security & Trust",
+    "difficulty": "Intermediate",
+    "topic": "Security, Permissions, Profiles, and Data Access for Agents",
+    "date": "2026-12-31"
+  },
+  {
+    "id": 55,
+    "question": "How does the Einstein Trust Layer handle zero data retention and PII masking for data processed through Agentforce actions?",
+    "answer": "The Einstein Trust Layer scrubs personally identifiable information (PII) before sending payloads to external LLM providers and enforces a strict zero data retention policy, ensuring prompts and responses are not stored by third-party models. It also evaluates toxic content and masks sensitive fields dynamically based on enterprise masking rules configured in Salesforce.",
+    "category": "Security & Trust",
+    "difficulty": "Intermediate",
+    "topic": "Security, Permissions, Profiles, and Data Access for Agents",
+    "date": "2026-12-31"
+  },
+  {
+    "id": 54,
+    "question": "How do you assign specific Agentforce agents to designated user groups or profiles within agentforce.mysalesforce.in?",
+    "answer": "Agent access is controlled primarily through Permission Set Licenses and standard Permission Sets assigned to users. By grouping agent permissions into targeted Permission Sets, administrators can restrict agent availability to specific profiles or departments, ensuring only authorized personnel can initiate sessions with sensitive agents.",
+    "category": "Security & Trust",
+    "difficulty": "Beginner",
+    "topic": "Security, Permissions, Profiles, and Data Access for Agents",
+    "date": "2026-12-31"
+  },
+  {
+    "id": 53,
+    "question": "How do Sharing Rules and Organization-Wide Defaults (OWD) influence the records retrieved by Data Cloud RAG grounding for an Agentforce agent?",
+    "answer": "Data Cloud ingests data from CRM and external sources, which may operate outside traditional Salesforce record-level sharing rules unless explicitly configured. To prevent data leakage, administrators must implement Data Cloud Access Control or filter RAG query retrievals based on the authenticated user's identity and sharing boundaries before passing context to the Einstein Trust Layer.",
+    "category": "Security & Trust",
+    "difficulty": "Advanced",
+    "topic": "Security, Permissions, Profiles, and Data Access for Agents",
+    "date": "2026-12-31"
+  },
+  {
+    "id": 52,
+    "question": "What is the security implication of configuring an Agentforce action to run in 'System Context' versus 'User Context', and when should each be used?",
+    "answer": "Running an action in System Context (such as an Apex Invocable Method with `without sharing`) bypasses the invoking user's object and record-level permissions to perform necessary enterprise operations. User Context enforces sharing rules and FLS, ensuring users only access data they are explicitly permitted to view. System Context should be restricted to administrative utility actions where elevated privileges are strictly required by business logic.",
+    "category": "Security & Trust",
+    "difficulty": "Advanced",
+    "topic": "Security, Permissions, Profiles, and Data Access for Agents",
+    "date": "2026-12-31"
+  },
+  {
+    "id": 51,
+    "question": "How does Agentforce determine the object and field-level permissions (FLS) for a user interacting with an agent at agentforce.mysalesforce.in?",
+    "answer": "Agentforce executes actions and retrieves data honoring the runtime user context. This means the agent respects standard Salesforce Profiles, Permission Sets, Object-Level Security (CRUD), and Field-Level Security (FLS) assigned to the specific user running the session. If the user lacks access to a specific field, the underlying action or grounding source will not expose it to the agent.",
+    "category": "Security & Trust",
+    "difficulty": "Beginner",
+    "topic": "Security, Permissions, Profiles, and Data Access for Agents",
+    "date": "2026-12-31"
+  },
+  {
     "id": 50,
     "question": "How do you architect a multi-layered defense against prompt injection attacks in custom Agentforce actions and prompt templates?",
     "answer": "A robust defense involves sanitizing incoming user inputs before variable injection, utilizing system-level prompt instructions that delineate user data boundaries, and leveraging the Einstein Trust Layer toxicity and prompt injection detectors. Additionally, ensure that any downstream Apex or Flow actions enforce strict user-context permissions to limit blast radius if an injection bypasses initial text filters.",

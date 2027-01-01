@@ -1,5 +1,77 @@
 [
   {
+    "id": 65,
+    "question": "How can you leverage debug logs to analyze latency bottlenecks during an Agentforce test interaction that involves Data Cloud retrieval and external API actions?",
+    "answer": "The Agentforce execution trace provides timestamp breakdowns for each phase, including Data Cloud RAG retrieval duration, LLM reasoning latency, and synchronous execution time of Apex or Flow actions. Analyzing these timestamps helps pinpoint whether the bottleneck is external or within the reasoning engine.",
+    "category": "Testing & Debugging",
+    "difficulty": "Advanced",
+    "topic": "Testing, Reasoning Logs, and Debugging in Agentforce Builder",
+    "date": "2027-01-01"
+  },
+  {
+    "id": 64,
+    "question": "How do you initiate a test session for a newly created Agentforce agent within agentforce.mysalesforce.in without publishing it to production channels?",
+    "answer": "You can use the built-in 'Test' workspace tab in Agentforce Builder, which spins up a sandboxed runtime environment using the latest draft configuration. This allows you to interact with the agent privately and view real-time debug traces.",
+    "category": "Testing & Debugging",
+    "difficulty": "Beginner",
+    "topic": "Testing, Reasoning Logs, and Debugging in Agentforce Builder",
+    "date": "2027-01-01"
+  },
+  {
+    "id": 63,
+    "question": "Why might the Agentforce reasoning log show a truncation warning, and how does it impact debugging?",
+    "answer": "A truncation warning occurs when the combined context (conversation history, retrieved RAG data, system instructions, and action schemas) exceeds the LLM's token limit. This impacts debugging because critical instructions or user utterances may be dropped, leading to unpredictable agent behavior.",
+    "category": "Testing & Debugging",
+    "difficulty": "Advanced",
+    "topic": "Testing, Reasoning Logs, and Debugging in Agentforce Builder",
+    "date": "2027-01-01"
+  },
+  {
+    "id": 62,
+    "question": "How do you troubleshoot a scenario where an Agentforce test utterance triggers an unintended topic due to overlapping topic instructions?",
+    "answer": "Examine the classification logs in the debug panel to analyze the confidence scores assigned to competing topics. You can resolve overlaps by narrowing the scope in the topic description, adding negative constraints, or utilizing explicit trigger phrases.",
+    "category": "Testing & Debugging",
+    "difficulty": "Intermediate",
+    "topic": "Testing, Reasoning Logs, and Debugging in Agentforce Builder",
+    "date": "2027-01-01"
+  },
+  {
+    "id": 61,
+    "question": "What specialized testing tools are available in Agentforce Builder to simulate multi-turn conversations and edge-case user inputs?",
+    "answer": "Agentforce Builder includes a chat simulator with session state reset capabilities, trace inspection per turn, and automated test scenario runners. These tools allow developers to inject historical conversation arrays to test how the agent handles context shifting and error recovery.",
+    "category": "Testing & Debugging",
+    "difficulty": "Advanced",
+    "topic": "Testing, Reasoning Logs, and Debugging in Agentforce Builder",
+    "date": "2027-01-01"
+  },
+  {
+    "id": 60,
+    "question": "How can you debug parameter extraction failures where the Atlas Reasoning Engine leaves a required action variable blank during a test run?",
+    "answer": "Inspect the reasoning log to see if the user's utterance contained the necessary information. If it did, refine the `@InvocableVariable` description or the action's natural language instructions in Agentforce Builder to provide clearer semantic hints for entity recognition.",
+    "category": "Testing & Debugging",
+    "difficulty": "Intermediate",
+    "topic": "Testing, Reasoning Logs, and Debugging in Agentforce Builder",
+    "date": "2027-01-01"
+  },
+  {
+    "id": 59,
+    "question": "What is the purpose of the reasoning logs in Agentforce Builder when an agent fails to select the correct action?",
+    "answer": "Reasoning logs display the raw LLM prompt, context window data, and the scoring or evaluation process used by the Atlas engine to pick actions. By reviewing these logs, you can identify if poor action selection stems from ambiguous descriptions or missing context variables.",
+    "category": "Testing & Debugging",
+    "difficulty": "Intermediate",
+    "topic": "Testing, Reasoning Logs, and Debugging in Agentforce Builder",
+    "date": "2027-01-01"
+  },
+  {
+    "id": 58,
+    "question": "How do you use the interactive preview panel in Agentforce Builder to inspect the Atlas Reasoning Engine's step-by-step execution plan?",
+    "answer": "You can open the right-hand preview panel in Agentforce Builder, execute a test user utterance, and expand the reasoning trace to view the exact chain-of-thought, topic classification, and action selection steps. This log details why the engine chose a specific topic and which parameters were extracted.",
+    "category": "Testing & Debugging",
+    "difficulty": "Beginner",
+    "topic": "Testing, Reasoning Logs, and Debugging in Agentforce Builder",
+    "date": "2027-01-01"
+  },
+  {
     "id": 57,
     "question": "How can you restrict an Agentforce agent from executing specific high-privilege actions based on the user's assigned Permission Sets?",
     "answer": "You can secure individual actions by associating them with specific Topics and restricting access to those Topics via Permission Sets or by validating user permissions inside the invoked Apex or Flow action logic before execution. If the user lacks the required permission set, the action can throw a controlled exception, prompting the agent to gracefully inform the user.",

@@ -1,5 +1,86 @@
 [
   {
+    "id": 74,
+    "question": "Why might a successfully deployed Agentforce agent throw runtime configuration errors regarding missing permissions upon initial user interaction in a target production org?",
+    "answer": "This typically occurs because the permission sets or profile assignments granting access to the underlying Agentforce agent, custom Apex classes, and Data Cloud objects were not included in the deployment package or manual post-deployment setup. Metadata deployment of the agent itself does not automatically assign runtime execution permissions to end users or the Agentforce service user context. Ensure all requisite Permission Sets containing 'Manage Agentforce' and action-specific object permissions are explicitly deployed and assigned.",
+    "category": "Deployment & ALM",
+    "difficulty": "Beginner",
+    "topic": "ALM, Sandboxes, Metadata, and Production Deployment",
+    "date": "2027-01-02"
+  },
+  {
+    "id": 73,
+    "question": "What is the recommended Git branching strategy and CI/CD pipeline configuration for teams collaboratively developing Agentforce agents and custom Apex actions?",
+    "answer": "Adopt a feature-branch workflow where developers build agents and actions in isolated Developer sandboxes and commit corresponding metadata (`.bot`, `.mlIntent`, `.cls`) to source control. Your CI/CD pipeline (e.g., GitHub Actions) should utilize `sf project deploy validate` against a staging sandbox running automated Apex unit tests and Agentforce mock evaluations on every pull request. Merges to the main branch should automatically trigger promotion to production or pre-production staging environments.",
+    "category": "Deployment & ALM",
+    "difficulty": "Advanced",
+    "topic": "ALM, Sandboxes, Metadata, and Production Deployment",
+    "date": "2027-01-02"
+  },
+  {
+    "id": 72,
+    "question": "How do you perform post-deployment validation of an Agentforce agent on agentforce.mysalesforce.in to ensure all action mappings and topic routing rules remain intact?",
+    "answer": "Post-deployment validation should begin by inspecting the Agent Builder UI on agentforce.mysalesforce.in to verify that all topic-to-action bindings display green status indicators without missing reference alerts. Next, execute automated test utterances or leverage the interactive test panel to run baseline conversation scripts. This ensures the Atlas Reasoning Engine correctly maps user intents to the newly deployed components.",
+    "category": "Deployment & ALM",
+    "difficulty": "Beginner",
+    "topic": "ALM, Sandboxes, Metadata, and Production Deployment",
+    "date": "2027-01-02"
+  },
+  {
+    "id": 71,
+    "question": "When deploying updated Agentforce prompt templates via change sets or source tracking, how do you handle unresolved prompt template dependencies in target environments?",
+    "answer": "Prompt templates often reference underlying data models, custom fields, and Data Cloud search indexes that must exist in the target org prior to deployment. If a referenced field or model is missing, the metadata deployment will fail validation. To resolve this, ensure all dependent metadata (such as custom objects, fields, and retriever definitions) are deployed in the correct hierarchical order before deploying the `PromptTemplate` metadata type.",
+    "category": "Deployment & ALM",
+    "difficulty": "Intermediate",
+    "topic": "ALM, Sandboxes, Metadata, and Production Deployment",
+    "date": "2027-01-02"
+  },
+  {
+    "id": 70,
+    "question": "How can you leverage unlocked packages to modularize and distribute reusable Agentforce Topics and Actions across multiple Salesforce orgs?",
+    "answer": "You can bundle custom Agentforce actions, associated Flow definitions, and Prompt Templates into an Unlocked Package using Salesforce DX. The package dependency tree must explicitly declare dependencies on standard features and required base objects. Once versioned and published, subscriber orgs can install the package, allowing administrators to rapidly provision pre-built Agentforce capabilities into their agent.mysalesforce.in environments.",
+    "category": "Deployment & ALM",
+    "difficulty": "Advanced",
+    "topic": "ALM, Sandboxes, Metadata, and Production Deployment",
+    "date": "2027-01-02"
+  },
+  {
+    "id": 69,
+    "question": "What happens to active Agentforce agent configurations and user chat sessions during a major Salesforce release upgrade on production instances?",
+    "answer": "Active agent definitions are preserved during upgrades, but running user chat sessions may be terminated or reset depending on the scale of the backend architectural update. Metadata definitions remain locked during maintenance windows, preventing deployments. It is a best practice to schedule major Agentforce metadata promotions outside of Salesforce seasonal maintenance windows to avoid deployment collisions.",
+    "category": "Deployment & ALM",
+    "difficulty": "Beginner",
+    "topic": "ALM, Sandboxes, Metadata, and Production Deployment",
+    "date": "2027-01-02"
+  },
+  {
+    "id": 68,
+    "question": "How do you manage environment-specific endpoint URLs and named credentials when promoting an Agentforce agent and its associated external Apex actions from a staging sandbox to production?",
+    "answer": "Environment-specific configurations should be abstracted using Named Credentials and external service definitions rather than hardcoding endpoints in Apex or Flow actions. When deploying via Metadata API, utilize Salesforce DX Environment Variables or Target-Specific Named Credentials to ensure production routes to secure production gateways. Post-deployment verification in agentforce.mysalesforce.in requires validating that external service callouts successfully authenticate against production endpoints.",
+    "category": "Deployment & ALM",
+    "difficulty": "Intermediate",
+    "topic": "ALM, Sandboxes, Metadata, and Production Deployment",
+    "date": "2027-01-02"
+  },
+  {
+    "id": 67,
+    "question": "What are the specific sandbox type requirements when configuring and testing Agentforce agents integrated with Data Cloud on agentforce.mysalesforce.in?",
+    "answer": "To test end-to-end Agentforce implementations involving RAG and grounding, you require a Full or Partial Copy Sandbox that has been successfully connected to a Data Cloud tenant instance. Developer and Developer Pro sandboxes lack the necessary Data Cloud infrastructure to provision real-time data spaces and vector search indexes required by the Atlas Reasoning Engine. Consequently, metadata deployments of Data Cloud-dependent actions may fail validation in smaller sandbox tiers.",
+    "category": "Deployment & ALM",
+    "difficulty": "Advanced",
+    "topic": "ALM, Sandboxes, Metadata, and Production Deployment",
+    "date": "2027-01-02"
+  },
+  {
+    "id": 66,
+    "question": "How do you package and deploy Agentforce components, such as Topics, Actions, and Prompt Templates, using Salesforce Metadata API?",
+    "answer": "Agentforce metadata is primarily captured using metadata types like `Bot` for agents, `MlDomain` for topics, and `PromptTemplate` for Prompt Builder assets. You can retrieve and deploy these components using Salesforce CLI (`sf project deploy start`) by targeting your enterprise source-controlled repository. Ensure that dependent custom objects, Apex classes, and Flows are included in the same deployment manifest (`package.xml`) to prevent missing reference errors.",
+    "category": "Deployment & ALM",
+    "difficulty": "Intermediate",
+    "topic": "ALM, Sandboxes, Metadata, and Production Deployment",
+    "date": "2027-01-02"
+  },
+  {
     "id": 65,
     "question": "How can you leverage debug logs to analyze latency bottlenecks during an Agentforce test interaction that involves Data Cloud retrieval and external API actions?",
     "answer": "The Agentforce execution trace provides timestamp breakdowns for each phase, including Data Cloud RAG retrieval duration, LLM reasoning latency, and synchronous execution time of Apex or Flow actions. Analyzing these timestamps helps pinpoint whether the bottleneck is external or within the reasoning engine.",
